@@ -10,6 +10,12 @@ Wi-Fire collega una **Horus Vertigo 12.0** con Micronova N100 e display a tre ta
 
 [Dettaglio della millefori saldata](docs/foto/millefori.jpg) · [Pill esterno](docs/foto/pill.jpg) · [Anteprima del progetto 3D](enclosure/wi-fire/anteprima.png)
 
+## Il ruolo dell’IA
+
+**L’intelligenza artificiale ha avuto un ruolo decisivo nella realizzazione di Wi-Fire.** Ho lavorato con ChatGPT e Codex dalla scelta del circuito alla prima accensione via seriale. L’IA ha confrontato i progetti esistenti, proposto le revisioni della millefori, sviluppato il firmware ESPHome e la dashboard Home Assistant e preparato i modelli 3D dei contenitori.
+
+Io ho costruito e saldato la scheda, stampato i case ed eseguito le prove sulla stufa. Insieme abbiamo confrontato i dati seriali con il display e corretto le ipotesi che le misure smentivano. Un esempio è la [prova del ricevitore a tre fili](hardware/tre-fili/wiring.md), dal simulatore sul banco alle prime letture reali.
+
 ## Cosa puoi fare
 
 | In Home Assistant | Sul prototipo |
