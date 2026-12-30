@@ -1,0 +1,16 @@
+Backup precedente salvato: dashboard-prima-di-wi-fire-1796323754491974000.json
+Home Assistant 2026.11.1 | dashboard Wi-Fire verificata | /stufa-micronova/stufa
+Entita dashboard registrate: 13 | conferme manuali: 2
+Controllo verificato: number.stufa_micronova_potenza_impostata | min, max, passo = (1, 5, 1)
+Controllo verificato: number.stufa_micronova_setpoint | min, max, passo = (7, 40, 0.5)
+binary_sensor.stufa_micronova_connessione_api: on
+number.stufa_micronova_potenza_impostata: 4.0
+number.stufa_micronova_setpoint: 23.0
+sensor.stufa_micronova_allarmi_da_stato: Nessuna indicazione nello stato
+sensor.stufa_micronova_collegamento_seriale: Comunicante
+sensor.stufa_micronova_esito_ultimo_comando: Pronta per un comando manuale
+sensor.stufa_micronova_segnale_wi_fi: -60.0
+sensor.stufa_micronova_setpoint: 23.0
+sensor.stufa_micronova_stato: Lavoro
+sensor.stufa_micronova_temperatura_ambiente: 21.5
+sensor.stufa_micronova_temperatura_fumi: 150.0

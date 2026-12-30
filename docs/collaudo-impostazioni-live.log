@@ -1,0 +1,18 @@
+Pill connesso | Build 2026-12-02 23:32:19 +0100 | Diagnostica disarmata
+Prova potenza a 3
+In verifica: stato e valore iniziale
+Invio unico eseguito: eco valida
+Confermata: potenza 3, stufa spenta
+Prova setpoint a 24
+In verifica: stato e valore iniziale
+Invio unico eseguito: eco valida
+Confermata: setpoint 24, stufa spenta
+Prova setpoint a 23
+In verifica: stato e valore iniziale
+Invio unico eseguito: eco valida
+Confermata: setpoint 23, stufa spenta
+Prova potenza a 2
+In verifica: stato e valore iniziale
+Invio unico eseguito: eco valida
+Confermata: potenza 2, stufa spenta
+Sequenza conclusa | Potenza 2 | Setpoint 23 °C | Diagnostica disarmata

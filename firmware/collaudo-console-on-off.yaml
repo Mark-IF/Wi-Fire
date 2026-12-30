@@ -1,0 +1,33 @@
+# Osservazione del comando locale. Invia esclusivamente richieste di lettura.
+packages:
+  profilo_tre_fili: !include stufa-micronova-tre-fili.yaml
+
+api:
+  actions:
+    - action: traccia_tasto_locale
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_console_trace(*id(console_trace_result))) {
+              ESP_LOGW("n100_console", "Traccia non disponibile");
+            }
+    - action: confronta_registri_fumi
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_console_trace(
+                  *id(console_trace_result), micronova_diag::Reader::TraceMode::FLUE)) {
+              ESP_LOGW("n100_console", "Confronto fumi non disponibile");
+            }
+    - action: verifica_registro_comando
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_console_trace(
+                  *id(console_trace_result), micronova_diag::Reader::TraceMode::COMMAND_PROFILE)) {
+              ESP_LOGW("n100_console", "Verifica registro E8 non disponibile");
+            }
+
+text_sensor:
+  - platform: template
+    id: console_trace_result
+    name: Traccia tasto console
+    entity_category: diagnostic
+    update_interval: never

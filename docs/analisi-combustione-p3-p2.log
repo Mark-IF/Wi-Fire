@@ -1,0 +1,6 @@
+Preflight: Stato=Pulizia braciere potenza=3.0 setpoint=23.0
+Richiesta singola P3 -> P2
+In verifica: stato e valore iniziale
+Invio unico eseguito: eco valida
+Confermata: potenza 2 | Stato: Lavoro
+Rilettura impostazioni: P2, setpoint 23 C

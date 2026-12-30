@@ -1,0 +1,151 @@
+esphome:
+  name: stufa-micronova
+  friendly_name: Stufa Micronova
+  min_version: 2026.11.0
+  includes:
+    - micronova_readonly.h
+    - vertigo_telemetry.h
+  on_shutdown:
+    then:
+      - lambda: micronova_diag::reader.stop();
+
+esp32:
+  variant: ESP32C3
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+  baud_rate: 0
+
+wifi:
+  ssid: !secret micronova_wifi_ssid
+  password: !secret micronova_wifi_password
+  reboot_timeout: 0s
+
+api:
+  encryption:
+    key: !secret micronova_api_key
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    encryption:
+    on_begin:
+      then:
+        - lambda: micronova_diag::reader.lock_for_ota();
+
+uart:
+  id: stove_uart
+  baud_rate: 1200
+  data_bits: 8
+  parity: NONE
+  stop_bits: 2
+  rx_buffer_size: 256
+  rx_full_threshold: 1
+  tx_pin:
+    number: GPIO3
+    inverted: true
+  rx_pin:
+    number: GPIO4
+    mode:
+      input: true
+      pullup: true
+
+output:
+  - platform: gpio
+    id: tx_window
+    pin: GPIO6
+
+interval:
+  - interval: 2ms
+    then:
+      - if:
+          condition:
+            api.connected:
+              state_subscription_only: true
+          then:
+            - lambda: |-
+                micronova_diag::reader.tick(
+                    *id(stove_uart), *id(tx_window), id(stove_state),
+                    id(room_temperature), id(flue_temperature), id(power_setting),
+                    id(target_temperature), id(link_detail), id(alarm_detail));
+          else:
+            - lambda: micronova_diag::reader.disconnect();
+
+button:
+  - platform: template
+    id: diagnostic_basic
+    name: Avvia diagnostica base
+    entity_category: diagnostic
+    on_press:
+      - lambda: micronova_diag::reader.arm(false);
+  - platform: template
+    id: diagnostic_extended
+    name: Avvia diagnostica estesa
+    entity_category: diagnostic
+    disabled_by_default: true
+    on_press:
+      - lambda: micronova_diag::reader.arm(true);
+  - platform: template
+    id: diagnostic_stop
+    name: Ferma diagnostica
+    entity_category: diagnostic
+    on_press:
+      - lambda: micronova_diag::reader.stop();
+
+text_sensor:
+  - platform: template
+    id: stove_state
+    name: Stato
+    update_interval: never
+  - platform: template
+    id: alarm_detail
+    name: Allarmi da stato
+    update_interval: never
+  - platform: template
+    id: link_detail
+    name: Collegamento seriale
+    entity_category: diagnostic
+    update_interval: never
+  - platform: wifi_info
+    ip_address:
+      name: Indirizzo IP
+
+sensor:
+  - platform: template
+    id: room_temperature
+    name: Temperatura ambiente
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: never
+  - platform: template
+    id: flue_temperature
+    name: Temperatura fumi
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: "°C"
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: power_setting
+    name: Potenza impostata
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: target_temperature
+    name: Setpoint
+    device_class: temperature
+    unit_of_measurement: "°C"
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: wifi_signal
+    name: Segnale Wi-Fi
+    update_interval: 60s
+
+binary_sensor:
+  - platform: status
+    name: Connessione API

@@ -1,0 +1,9 @@
+PASS scheda Giornaliero, stati validi e mancanti
+PASS scheda Fine settimana, stati validi e mancanti
+PASS scheda Settimanale, stati validi e mancanti
+PASS scheda Orologio, opzioni e contatori, stati validi e mancanti
+PASS scheda Ventole, stati validi e mancanti
+PASS scheda Coclea, stati validi e mancanti
+PASS scheda Soglie e tempi, stati validi e mancanti
+PASS scheda Altre tarature, stati validi e mancanti
+PASS 37 tarature e soglia service candidata

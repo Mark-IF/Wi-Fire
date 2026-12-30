@@ -1,0 +1,126 @@
+alias: Wi-Fire - Allarmi Vertigo
+description: >-
+  Avvisa in Home Assistant e nell'app Companion. Chiude l'avviso dopo 30 s
+  di Spenta con seriale valida e registro allarmi a zero. Solo notifiche.
+mode: restart
+variables:
+  # Indicare l'azione del proprio telefono, per esempio notify.mobile_app_pixel.
+  # Con stringa vuota l'avviso resta nel centro notifiche di Home Assistant.
+  telefono: ""
+triggers:
+  - trigger: state
+    entity_id:
+      - sensor.stufa_micronova_stato
+      - sensor.stufa_micronova_allarme_grezzo_0x33
+    to: null
+    id: lettura
+  - trigger: homeassistant
+    event: start
+    id: avvio
+  - trigger: event
+    event_type: automation_reloaded
+    id: ricarica
+  - trigger: event
+    event_type: mobile_app_notification_action
+    id: letta
+  - trigger: template
+    id: rientro
+    value_template: >-
+      {{ is_state('sensor.stufa_micronova_stato', 'Spenta')
+         and is_state('sensor.stufa_micronova_collegamento_seriale', 'Comunicante')
+         and states('sensor.stufa_micronova_allarme_grezzo_0x33') | float(-1) == 0 }}
+    for: "00:00:30"
+conditions:
+  # Ignora i pulsanti di altre app e gli avvisi di un episodio precedente.
+  - condition: template
+    value_template: >-
+      {{ trigger is not defined or trigger.id | default('') != 'letta' or
+         (telefono.startswith('notify.mobile_app_') and
+          has_value('sensor.stufa_micronova_stato') and
+          trigger.event.data.action | default('') ==
+          'WI_FIRE_LETTA_' ~ states.sensor.stufa_micronova_stato.last_changed.isoformat()) }}
+  - condition: template
+    value_template: >-
+      {{ trigger is not defined or trigger.id | default('') != 'lettura' or
+         trigger.entity_id != 'sensor.stufa_micronova_allarme_grezzo_0x33' or
+         trigger.to_state is none or trigger.to_state.state | float(-1) != 0 }}
+actions:
+  - choose:
+      - conditions: "{{ trigger is defined and trigger.id | default('') == 'letta' }}"
+        sequence:
+          - action: persistent_notification.dismiss
+            data:
+              notification_id: wi_fire_allarme
+          - action: "{{ telefono }}"
+            data:
+              message: clear_notification
+              data:
+                tag: wi_fire_allarme
+      - conditions: "{{ trigger is defined and trigger.id | default('') == 'rientro' }}"
+        sequence:
+          - condition: template
+            value_template: >-
+              {{ is_state('sensor.stufa_micronova_stato', 'Spenta')
+                 and is_state('sensor.stufa_micronova_collegamento_seriale', 'Comunicante')
+                 and states('sensor.stufa_micronova_allarme_grezzo_0x33') | float(-1) == 0 }}
+          - action: persistent_notification.dismiss
+            data:
+              notification_id: wi_fire_allarme
+          - if: "{{ telefono.startswith('notify.mobile_app_') }}"
+            then:
+              - action: "{{ telefono }}"
+                data:
+                  message: clear_notification
+                  data:
+                    tag: wi_fire_allarme
+    default:
+      # Stato e dettaglio arrivano in due letture distinte.
+      - delay: "00:00:03"
+      - variables:
+          stato: "{{ states('sensor.stufa_micronova_stato') }}"
+          codice: "{{ states('sensor.stufa_micronova_allarme_grezzo_0x33') | int(-1) }}"
+          lettura: >-
+            {{ 'WI_FIRE_LETTA_' ~ states.sensor.stufa_micronova_stato.last_changed.isoformat()
+               if has_value('sensor.stufa_micronova_stato') else '' }}
+          in_allarme: >-
+            {{ stato in ['Mancata accensione', 'Pellet mancante', 'Allarme',
+                         'Allarme memorizzato', 'Allarme in corso'] }}
+      - condition: template
+        value_template: >-
+          {{ in_allarme or (codice > 0 and
+             is_state('sensor.stufa_micronova_collegamento_seriale', 'Comunicante')) }}
+      - variables:
+          titolo: >-
+            {% if codice == 16 and stato in ['Mancata accensione', 'Allarme memorizzato'] %}
+              Wi-Fire · AL6 · Mancano pellet
+            {% elif in_allarme %}
+              Wi-Fire · Allarme stufa
+            {% else %}
+              Wi-Fire · Segnalazione da verificare
+            {% endif %}
+          testo: >-
+            {{ now().strftime('%H:%M') }} · Vertigo 12.0 ·
+            {% if codice >= 0 %}Registro 0x33 = {{ codice }}.{% else %}Codice in attesa di lettura.{% endif %}
+            {% set fumi = states('sensor.stufa_micronova_temperatura_fumi') %}
+            {% if is_number(fumi) %}Fumi {{ fumi | float | round(0) | int }} °C.{% endif %}
+            Controlla il display e la causa prima del riarmo sul pannello.
+      - action: persistent_notification.create
+        data:
+          notification_id: wi_fire_allarme
+          title: "{{ titolo | trim }}"
+          message: "{{ testo }} [Apri Wi-Fire](/stufa-micronova/stufa)"
+      - if: "{{ telefono.startswith('notify.mobile_app_') }}"
+        then:
+          - action: "{{ telefono }}"
+            data:
+              title: "{{ titolo | trim }}"
+              message: "{{ testo }}"
+              data:
+                tag: wi_fire_allarme
+                url: /stufa-micronova/stufa
+                clickAction: /stufa-micronova/stufa
+                actions:
+                  - action: "{{ lettura }}"
+                    title: Ho letto
+                priority: high
+                ttl: 300

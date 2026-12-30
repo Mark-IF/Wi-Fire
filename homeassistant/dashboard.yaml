@@ -1,0 +1,425 @@
+title: Wi-Fire
+views:
+  - title: Wi-Fire
+    path: stufa
+    icon: mdi:fire
+    type: sections
+    max_columns: 2
+    badges:
+      - type: entity
+        entity: binary_sensor.stufa_micronova_connessione_api
+        name: Wi-Fire
+        show_name: true
+        show_state: true
+        color: green
+      - type: entity
+        entity: sensor.stufa_micronova_stato
+        name: Vertigo 12.0
+        visibility:
+          - condition: state
+            entity: sensor.stufa_micronova_stato
+            state_not:
+              - Mancata accensione
+              - Pellet mancante
+              - Allarme
+              - Allarme in corso
+              - Allarme memorizzato
+        show_name: true
+        show_state: true
+        color: deep-orange
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Riscaldamento
+            icon: mdi:fireplace
+          - type: tile
+            entity: sensor.stufa_micronova_temperatura_ambiente
+            name: Ambiente
+            icon: mdi:home-thermometer-outline
+            color: amber
+          - type: tile
+            entity: sensor.stufa_micronova_temperatura_fumi
+            name: Fumi
+            icon: mdi:smoke
+            color: deep-orange
+          - type: tile
+            entity: number.stufa_micronova_setpoint
+            name: Setpoint
+            icon: mdi:thermometer-check
+            color: amber
+            features:
+              - type: numeric-input
+                style: buttons
+          - type: tile
+            entity: number.stufa_micronova_potenza_impostata
+            name: Potenza
+            icon: mdi:fire-circle
+            color: orange
+            features:
+              - type: numeric-input
+                style: buttons
+          - type: markdown
+            grid_options:
+              columns: full
+            content: |-
+              {% set s = states('sensor.stufa_micronova_stato') %}
+              {% set a = states('sensor.stufa_micronova_allarme_grezzo_0x33') | int(-1) %}
+              {% if s in ['Mancata accensione', 'Allarme memorizzato'] and a == 16 %}
+              **AL6 · Mancano pellet**  
+              Controlla la causa sul posto. Riarmo con P3 sul pannello.
+              {% elif s in ['Mancata accensione', 'Pellet mancante', 'Allarme', 'Allarme in corso', 'Allarme memorizzato'] %}
+              **Allarme stufa** · Verifica il codice sul display.
+              {% elif a > 0 %}
+              **Segnalazione da verificare** · Registro 0x33 = {{ a }}.
+              {% elif a < 0 or s in ['unknown', 'unavailable', 'Sconosciuto'] or s.startswith('Sconosciuto (') %}
+              **Allarmi** · Lettura incompleta
+              {% else %}
+              **Allarmi** · Nessuna segnalazione
+              {% endif %}
+          - type: tile
+            entity: sensor.stufa_micronova_giri_estrattore_fumi
+            name: Estrattore
+            icon: mdi:fan
+            color: teal
+          - type: tile
+            entity: sensor.stufa_micronova_tempo_coclea
+            name: Coclea
+            icon: mdi:screw-lag
+            color: brown
+      - type: grid
+        cards:
+          - type: heading
+            heading: Comandi manuali
+            icon: mdi:gesture-tap-button
+          - type: tile
+            entity: button.stufa_micronova_accendi
+            name: Accendi
+            icon: mdi:fire
+            color: deep-orange
+            hide_state: true
+            icon_tap_action:
+              action: none
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.stufa_micronova_accendi
+              confirmation:
+                text: Avviare il ciclo di accensione della stufa?
+          - type: tile
+            entity: button.stufa_micronova_spegni
+            name: Spegni
+            icon: mdi:power-off
+            color: blue
+            hide_state: true
+            icon_tap_action:
+              action: none
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.stufa_micronova_spegni
+              confirmation:
+                text: Avviare la pulizia finale e il raffreddamento?
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: sensor.stufa_micronova_esito_ultimo_comando
+                name: Esito ultimo comando
+              - entity: sensor.stufa_micronova_collegamento_seriale
+                name: Collegamento seriale
+              - entity: sensor.stufa_micronova_segnale_wi_fi
+                name: Segnale Wi-Fi
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Temperatura ambiente e obiettivo
+            hours_to_show: 12
+            entities:
+              - entity: sensor.stufa_micronova_temperatura_ambiente
+                name: Ambiente
+              - entity: sensor.stufa_micronova_setpoint
+                name: Obiettivo
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Temperatura fumi
+            hours_to_show: 12
+            entities:
+              - entity: sensor.stufa_micronova_temperatura_fumi
+                name: Fumi
+            grid_options:
+              columns: full
+
+  - title: Combustione
+    path: combustione
+    icon: mdi:chart-line
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Estrattore fumi
+            hours_to_show: 12
+            entities:
+              - sensor.stufa_micronova_giri_estrattore_fumi
+            grid_options:
+              columns: full
+          - type: history-graph
+            title: Coclea
+            hours_to_show: 12
+            entities:
+              - sensor.stufa_micronova_tempo_coclea
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: entities
+            title: Diagnostica seriale
+            show_header_toggle: false
+            entities:
+              - sensor.stufa_micronova_temperatura_fumi
+              - sensor.stufa_micronova_fumi_riferimento_secondario
+              - sensor.stufa_micronova_allarme_grezzo_0x33
+              - sensor.stufa_micronova_estrattore_grezzo_0x37
+              - sensor.stufa_micronova_registro_grezzo_0xa5
+            grid_options:
+              columns: full
+  - title: Programmi stufa
+    path: programmi
+    icon: mdi:calendar-clock
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: markdown
+            title: Giornaliero
+            entity_id:
+              - sensor.stufa_micronova_registri_crono_m2
+            content: |
+              {% set r = states(config.entity_id[0]) | from_json(default=[]) -%}
+              {% macro flag(a) -%}
+                {%- set v = r[a - 66] if r | length == 51 else -1 -%}
+                {{- 'Attivo' if v == 1 else 'Disattivato' if v == 0 else '—' -}}
+              {%- endmacro -%}
+              {% macro time(a) -%}
+                {%- set v = r[a - 66] if r | length == 51 else -1 -%}
+                {%- if v == 144 -%}OFF
+                {%- elif 0 <= v < 144 -%}{{ '%02d:%02d' | format(v // 6, (v % 6) * 10) }}
+                {%- else -%}—
+                {%- endif -%}
+              {%- endmacro -%}
+              **Crono generale** · {{ flag(76) }}  
+              **Giornaliero** · {{ flag(71) }}
+              
+              | Fascia | Avvio | Arresto |
+              | --- | :---: | :---: |
+              | 1 | {{ time(72) }} | {{ time(73) }} |
+              | 2 | {{ time(74) }} | {{ time(75) }} |
+            grid_options:
+              columns: full
+          - type: markdown
+            title: Fine settimana
+            entity_id:
+              - sensor.stufa_micronova_registri_crono_m2
+            content: |
+              {% set r = states(config.entity_id[0]) | from_json(default=[]) -%}
+              {% macro flag(a) -%}
+                {%- set v = r[a - 66] if r | length == 51 else -1 -%}
+                {{- 'Attivo' if v == 1 else 'Disattivato' if v == 0 else '—' -}}
+              {%- endmacro -%}
+              {% macro time(a) -%}
+                {%- set v = r[a - 66] if r | length == 51 else -1 -%}
+                {%- if v == 144 -%}OFF
+                {%- elif 0 <= v < 144 -%}{{ '%02d:%02d' | format(v // 6, (v % 6) * 10) }}
+                {%- else -%}—
+                {%- endif -%}
+              {%- endmacro -%}
+              **Fine settimana** · {{ flag(66) }}
+              
+              | Fascia | Avvio | Arresto |
+              | --- | :---: | :---: |
+              | 1 | {{ time(67) }} | {{ time(68) }} |
+              | 2 | {{ time(69) }} | {{ time(70) }} |
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: markdown
+            title: Settimanale
+            entity_id:
+              - sensor.stufa_micronova_registri_crono_m2
+            content: |
+              {% set r = states(config.entity_id[0]) | from_json(default=[]) -%}
+              {% macro flag(a) -%}
+                {%- set v = r[a - 66] if r | length == 51 else -1 -%}
+                {{- 'Attivo' if v == 1 else 'Disattivato' if v == 0 else '—' -}}
+              {%- endmacro -%}
+              {% macro time(a) -%}
+                {%- set v = r[a - 66] if r | length == 51 else -1 -%}
+                {%- if v == 144 -%}OFF
+                {%- elif 0 <= v < 144 -%}{{ '%02d:%02d' | format(v // 6, (v % 6) * 10) }}
+                {%- else -%}—
+                {%- endif -%}
+              {%- endmacro -%}
+              **Settimanale** · {{ flag(80) }}
+              
+              | Programma | Avvio | Arresto | Giorni attivi |
+              | --- | :---: | :---: | --- |
+              {% for start in [81, 90, 99, 108] -%}
+                {%- set days = namespace(active=[], missing=false) -%}
+                {%- for day in ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'] -%}
+                  {%- set v = r[start - 66 + 2 + loop.index0] if r | length == 51 else -1 -%}
+                  {%- if v == 1 -%}{%- set days.active = days.active + [day] -%}
+                  {%- elif v != 0 -%}{%- set days.missing = true -%}{%- endif -%}
+                {%- endfor -%}
+                | {{ loop.index }} | {{ time(start) }} | {{ time(start + 1) }} | {{ '—' if days.missing else days.active | join(', ') if days.active else 'Nessuno' }} |
+              {% endfor %}
+            grid_options:
+              columns: full
+          - type: markdown
+            title: Orologio, opzioni e contatori
+            entity_id:
+              - sensor.stufa_micronova_registri_orologio_e_contatori
+              - sensor.stufa_micronova_registri_crono_m2
+            content: |
+              {% set c = states(config.entity_id[0]) | from_json(default=[]) -%}
+              {% set r = states(config.entity_id[1]) | from_json(default=[]) -%}
+              {%- if c | length == 20 and c[14:20] | min >= 0 and 1 <= c[14] <= 7 %}
+              **Orologio memorizzato** · {{ ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'][c[14] - 1] }} {{ '%02X/%02X/20%02X' | format(c[17], c[18], c[19]) }} alle {{ '%02X:%02X' | format(c[15], c[16]) }}
+              {% else %}
+              **Orologio memorizzato** · —
+              {% endif %}
+              **Cicalino · da confermare** · {{ 'Attivo' if r | length == 51 and r[12] == 1 else 'Disattivato' if r | length == 51 and r[12] == 0 else '—' }}  
+              **Stand-by · da confermare** · {{ 'Attivo' if r | length == 51 and r[11] == 1 else 'Disattivato' if r | length == 51 and r[11] == 0 else '—' }}  
+              **Ore totali · stima** · {{ (c[0] + 256 * c[1]) ~ ' h' if c | length == 20 and c[0:2] | min >= 0 else '—' }}  
+              **Numero avvii · stima** · {{ c[4] + 256 * c[5] if c | length == 20 and c[4:6] | min >= 0 else '—' }}
+            grid_options:
+              columns: full
+  - title: Tarature
+    path: tarature
+    icon: mdi:tune-variant
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: markdown
+            title: Ventole
+            entity_id:
+              - sensor.stufa_micronova_registri_tarature_m8
+            content: |
+              {% set r = states(config.entity_id[0]) | from_json(default=[]) %}
+              {% if r | length != 49 %}
+              Lettura della centralina in attesa.
+              {% else %}
+              | Parametro | Valore |
+              | --- | ---: |
+              {% for name, a, scale, offset, unit, decimals in [
+                ('Estrattore pulizia finale', 7, 10, 250, 'giri/min', 0),
+                ('Estrattore accensione', 15, 10, 250, 'giri/min', 0),
+                ('Estrattore avvio', 16, 10, 250, 'giri/min', 0),
+                ('Estrattore P1', 17, 10, 250, 'giri/min', 0),
+                ('Estrattore P5', 18, 10, 250, 'giri/min', 0),
+                ('Estrattore pulizia iniziale', 23, 10, 250, 'giri/min', 0),
+                ('Estrattore preriscaldo', 24, 10, 250, 'giri/min', 0),
+                ('Estrattore attesa', 25, 10, 250, 'giri/min', 0),
+                ('Estrattore precarica', 41, 10, 250, 'giri/min', 0),
+                ('Ventola ambiente P1', 19, 5, 60, 'V', 0),
+                ('Ventola ambiente P5', 20, 5, 60, 'V', 0)
+              ] -%}
+                | {{ name }} | {% if r[a] < 0 %}—{% elif unit == 'flag' %}{{ 'ON' if r[a] == 1 else 'OFF' if r[a] == 0 else '—' }}{% else %}{{ ('%.1f' | format(r[a] * scale + offset) | replace('.', ',')) if decimals else ((r[a] * scale + offset) | int) }} {{ unit }}{% endif %} |
+              {% endfor %}
+              {% endif %}
+            grid_options:
+              columns: full
+          - type: markdown
+            title: Coclea
+            entity_id:
+              - sensor.stufa_micronova_registri_tarature_m8
+            content: |
+              {% set r = states(config.entity_id[0]) | from_json(default=[]) %}
+              {% if r | length != 49 %}
+              Lettura della centralina in attesa.
+              {% else %}
+              | Parametro | Valore |
+              | --- | ---: |
+              {% for name, a, scale, offset, unit, decimals in [
+                ('Coclea accensione', 3, 0.1, 0, 's', 1),
+                ('Coclea avvio', 4, 0.1, 0, 's', 1),
+                ('Coclea P1', 5, 0.1, 0, 's', 1),
+                ('Coclea P5', 6, 0.1, 0, 's', 1),
+                ('Coclea pulizia', 8, 0.1, 0, 's', 1)
+              ] -%}
+                | {{ name }} | {% if r[a] < 0 %}—{% elif unit == 'flag' %}{{ 'ON' if r[a] == 1 else 'OFF' if r[a] == 0 else '—' }}{% else %}{{ ('%.1f' | format(r[a] * scale + offset) | replace('.', ',')) if decimals else ((r[a] * scale + offset) | int) }} {{ unit }}{% endif %} |
+              {% endfor %}
+              {% endif %}
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: markdown
+            title: Soglie e tempi
+            entity_id:
+              - sensor.stufa_micronova_registri_tarature_m8
+            content: |
+              {% set r = states(config.entity_id[0]) | from_json(default=[]) %}
+              {% if r | length != 49 %}
+              Lettura della centralina in attesa.
+              {% else %}
+              | Parametro | Valore |
+              | --- | ---: |
+              {% for name, a, scale, offset, unit, decimals in [
+                ('Soglia di spegnimento', 9, 1, 30, '°C', 0),
+                ('Soglia minima', 12, 1, 30, '°C', 0),
+                ('Soglia massima', 13, 1, 30, '°C', 0),
+                ('Soglia ventola ambiente', 14, 1, 30, '°C', 0),
+                ('Delta auto', 42, 0.5, 0, '°C', 1),
+                ('Timeout', 0, 1, 0, 'min', 0),
+                ('Avvio', 1, 1, 0, 'min', 0),
+                ('Cadenza pulizia', 2, 1, 0, 'min', 0),
+                ('Ritardo allarmi', 10, 1, 0, 's', 0),
+                ('Durata pulizia', 11, 1, 0, 's', 0),
+                ('Pulizia iniziale', 21, 1, 0, 's', 0),
+                ('Preriscaldo', 22, 1, 0, 's', 0),
+                ('Precarica accensione', 39, 1, 0, 's', 0),
+                ('Attesa fiamma', 40, 1, 0, 's', 0)
+              ] -%}
+                | {{ name }} | {% if r[a] < 0 %}—{% elif unit == 'flag' %}{{ 'ON' if r[a] == 1 else 'OFF' if r[a] == 0 else '—' }}{% else %}{{ ('%.1f' | format(r[a] * scale + offset) | replace('.', ',')) if decimals else ((r[a] * scale + offset) | int) }} {{ unit }}{% endif %} |
+              {% endfor %}
+              {% endif %}
+            grid_options:
+              columns: full
+          - type: markdown
+            title: Altre tarature
+            entity_id:
+              - sensor.stufa_micronova_registri_tarature_m8
+            content: |
+              {% set r = states(config.entity_id[0]) | from_json(default=[]) %}
+              {% if r | length != 49 %}
+              Lettura della centralina in attesa.
+              {% else %}
+              | Parametro | Valore |
+              | --- | ---: |
+              {% for name, a, scale, offset, unit, decimals in [
+                ('Blocco riaccensione', 37, 1, 0, 'min', 0),
+                ('Aspiratore minimo da spento', 38, 1, 0, 'min', 0),
+                ('Ritardo auto', 43, 1, 0, 'min', 0),
+                ('Tempo cambio potenza', 44, 1, 0, 's', 0),
+                ('Controllo remoto', 45, 1, 0, 'flag', 0),
+                ('Blocco tasti', 46, 1, 0, 'flag', 0),
+                ('Blackout', 47, 1, 0, 's', 0),
+                ('Soglia service · stima', 48, 10, 250, 'h', 0)
+              ] -%}
+                | {{ name }} | {% if r[a] < 0 %}—{% elif unit == 'flag' %}{{ 'ON' if r[a] == 1 else 'OFF' if r[a] == 0 else '—' }}{% else %}{{ ('%.1f' | format(r[a] * scale + offset) | replace('.', ',')) if decimals else ((r[a] * scale + offset) | int) }} {{ unit }}{% endif %} |
+              {% endfor %}
+              {% endif %}
+            grid_options:
+              columns: full

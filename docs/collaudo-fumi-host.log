@@ -1,0 +1,2 @@
+PASS confronto fumi: sole letture RAM 21, 3E e 5A, ordine, campioni completi, cambio di stato, checksum, disarmo a 10 min e OTA.
+PASS traccia console: solo letture 00:21 e 00:58, stati e valore grezzo, arresto a 120 s, checksum errato, OTA.

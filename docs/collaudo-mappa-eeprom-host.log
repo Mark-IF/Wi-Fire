@@ -1,0 +1,5 @@
+PASS pagina EEPROM: convalida intervallo, richieste da due byte 20:F0-FF e 20:00, checksum errato isolato, nessun rollover a FF, arresto per OTA.
+PASS verifica E8: sole letture RAM 21, E8, 02 e 5A; campione completo; timeout di 30 s; disarmo su checksum errato e OTA.
+PASS confronto fumi: sole letture RAM 21, 3E e 5A, ordine, campioni completi, cambio di stato, checksum, disarmo a 10 min e OTA.
+PASS traccia console: solo letture 00:21 e 00:58, stati e valore grezzo, arresto a 120 s, checksum errato, OTA.
+PASS registri operativi: solo cinque richieste RAM da due byte, campione e disarmo a 60 s.

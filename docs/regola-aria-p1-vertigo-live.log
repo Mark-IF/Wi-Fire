@@ -1,0 +1,11 @@
+Wi-Fire 1.1.1: {'Temperatura fumi': 41.0, 'Potenza impostata': 4.0, 'Setpoint': 23.0, 'Stato': 'Spenta', 'Collegamento seriale': 'Comunicante'}
+OTA profilo regolazione singola Aria P1
+EEPROM prima: 20:13 = 32, 20:14 = 33
+In verifica: stato e valore iniziale
+Invio unico eseguito: eco valida
+Confermata: Aria P1 190 V, Aria P5 225 V, stufa spenta
+EEPROM dopo: 20:13 = 26, 20:14 = 33
+Differenze nella pagina 20:10�1F: {'20:13': (32, 26)}
+Verifica indipendente: 190/225 V
+Ripristino Wi-Fire 1.1.1
+Wi-Fire 1.1.1: {'Temperatura fumi': 41.0, 'Potenza impostata': 4.0, 'Setpoint': 23.0, 'Stato': 'Spenta', 'Collegamento seriale': 'Comunicante'}

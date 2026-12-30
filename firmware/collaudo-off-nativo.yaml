@@ -1,0 +1,19 @@
+# Prova manuale di un singolo OFF nativo con stufa gia spenta.
+packages:
+  diagnostica_console: !include collaudo-console-on-off.yaml
+
+api:
+  actions:
+    - action: prova_off_nativo
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_native_off_test(*id(native_off_result))) {
+              ESP_LOGW("n100", "Prova OFF non disponibile");
+            }
+
+text_sensor:
+  - platform: template
+    id: native_off_result
+    name: Esito prova OFF nativo
+    entity_category: diagnostic
+    update_interval: never

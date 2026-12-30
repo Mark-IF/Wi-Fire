@@ -1,0 +1,19 @@
+Pill connesso | ESPHome 2026.11.0 | Build 2026-12-02 23:42:23 +0100 | Diagnostica disarmata
+Traccia console in corso
+1714 ms | Stato 0 | RAM 58 = 0xCB
+16317 ms | Stato 0 | RAM 58 = 0xCA
+17529 ms | Stato 0 | RAM 58 = 0xCB
+22989 ms | Stato 1 | RAM 58 = 0xCB
+51531 ms | Stato 1 | RAM 58 = 0xCA
+52748 ms | Stato 1 | RAM 58 = 0xCB
+62466 ms | Stato 1 | RAM 58 = 0xCA
+63073 ms | Stato 2 | RAM 58 = 0xCA
+63680 ms | Stato 2 | RAM 58 = 0xCB
+68533 ms | Stato 2 | RAM 58 = 0xCA
+70960 ms | Stato 2 | RAM 58 = 0xCB
+79466 ms | Stato 2 | RAM 58 = 0xCA
+80678 ms | Stato 2 | RAM 58 = 0xCB
+100094 ms | Stato 2 | RAM 58 = 0xCA
+102522 ms | Stato 2 | RAM 58 = 0xCB
+Traccia console conclusa
+Dopo la traccia: Diagnostica disarmata

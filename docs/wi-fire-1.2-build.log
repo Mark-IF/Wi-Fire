@@ -1,0 +1,206 @@
+INFO ESPHome 2026.11.0
+INFO Reading configuration <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\wi-fire.yaml...
+INFO Generating C++ source...
+INFO Compiling app... Build path: <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova
+INFO Checking ESP-IDF 5.5.6 framework ...
+INFO Checking ESP-IDF 5.5.6 framework installation ...
+INFO Checking ESP-IDF 5.5.6 Python environment ...
+INFO Serving IDF components from the local mirror at <USERPROFILE>\AppData\Local\esphome\Cache\idf\component_mirror
+INFO Build configuration is up to date
+
+[0/2] Re-checking globbed directories...
+
+-- GLOB mismatch!
+-- GLOB mismatch!
+
+[1/2] Re-running CMake...
+
+-- Component directory <USERPROFILE>/AppData/Local/esphome/Cache/idf/frameworks/5.5.6/components/esp_blockdev does not contain a CMakeLists.txt file. No component will be added
+-- Minimal build - OFF
+-- Building ESP-IDF components for target esp32c3
+-- Project sdkconfig file <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/sdkconfig.stufa-micronova
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- USING O3
+-- App "stufa-micronova" version: 2026.11.0
+-- ESPHome: GCC 14.2.0 cannot load a precompiled header on Windows; compiling without it
+-- Configuring done (6.5s)
+CMake Warning in managed_components/esphome__libsodium/CMakeLists.txt:
+  The object file directory
+    <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build/esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/./
+  has 185 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+    b22d7ec93bf985dcae74a963f6295ad0/randombytes_internal_random.c.obj
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+-- Generating done (1.2s)
+-- Build files have been written to: <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build
+
+[0/4] Re-checking globbed directories...
+[1/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_buffer.cpp.obj
+[2/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/button/button.cpp.obj
+[3/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/proto.cpp.obj
+[4/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_overflow_buffer.cpp.obj
+[5/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/atexit_stubs.cpp.obj
+[6/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/binary_sensor/binary_sensor.cpp.obj
+[7/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_pb2.cpp.obj
+[8/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_frame_helper.cpp.obj
+[9/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/list_entities.cpp.obj
+[10/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/vasprintf_stubs.cpp.obj
+[11/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/subscribe_state.cpp.obj
+[12/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_server.cpp.obj
+[13/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_pb2_service.cpp.obj
+[14/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_frame_helper_noise.cpp.obj
+[15/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/user_services.cpp.obj
+[16/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_connection.cpp.obj
+[17/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/crash_handler.cpp.obj
+[18/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/hal.cpp.obj
+[19/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/gpio.cpp.obj
+[20/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/core.cpp.obj
+[21/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/helpers.cpp.obj
+[22/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/preferences.cpp.obj
+[23/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/gpio/output/gpio_binary_output.cpp.obj
+[24/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/improv_base/improv_base.cpp.obj
+[25/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esphome/ota/ota_esphome_noise.cpp.obj
+[26/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esphome/ota/ota_esphome_inflate_session.cpp.obj
+[27/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esphome/ota/ota_esphome_udp.cpp.obj
+[28/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/logger/logger_esp32.cpp.obj
+[29/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/logger/logger.cpp.obj
+[30/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esphome/ota/ota_esphome.cpp.obj
+[31/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/improv_serial/improv_serial_component.cpp.obj
+[32/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/md5/md5.cpp.obj
+[33/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/logger/task_log_buffer_esp32.cpp.obj
+[34/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/mdns/mdns_esp32.cpp.obj
+[35/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/number/number_traits.cpp.obj
+[36/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/mdns/mdns_component.cpp.obj
+[37/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/network/network_component.cpp.obj
+[38/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/network/util.cpp.obj
+[39/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/noise/noise.cpp.obj
+[40/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/number/number.cpp.obj
+[41/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/noise/noise_handshake.cpp.obj
+[42/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/number/automation.cpp.obj
+[43/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/number/number_call.cpp.obj
+[44/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/ota/ota_backend_esp_idf.cpp.obj
+[45/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/ota/ota_backend.cpp.obj
+[46/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/output/float_output.cpp.obj
+[47/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/sensor/sensor.cpp.obj
+[48/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/sha256/sha256.cpp.obj
+[49/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/safe_mode/safe_mode.cpp.obj
+[50/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/socket/socket.cpp.obj
+[51/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/template/text_sensor/template_text_sensor.cpp.obj
+[52/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/template/number/template_number.cpp.obj
+[53/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/socket/bsd_sockets_impl.cpp.obj
+[54/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/template/sensor/template_sensor.cpp.obj
+[55/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/text_sensor/text_sensor.cpp.obj
+[56/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/status/status_binary_sensor.cpp.obj
+[57/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/uart/uart.cpp.obj
+[58/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/uart/uart_component.cpp.obj
+[59/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/uart/uart_component_esp_idf.cpp.obj
+[60/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/watchdog/watchdog.cpp.obj
+[61/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/build_info_data.cpp.obj
+[62/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/wifi_info/wifi_info_text_sensor.cpp.obj
+[63/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/wifi_signal/wifi_signal_sensor.cpp.obj
+[64/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/color.cpp.obj
+[65/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/application.cpp.obj
+[66/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/wifi/wifi_component_esp_idf.cpp.obj
+[67/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/component.cpp.obj
+[68/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/entity_base.cpp.obj
+[69/88] Performing build step for 'bootloader'
+[1/1] <WINDIR>\system32\cmd.exe /C "cd /D <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\bootloader\esp-idf\esptool_py && <USERPROFILE>\AppData\Local\esphome\Cache\idf\penvs\5.5.6\Scripts\python.EXE <USERPROFILE>/AppData/Local/esphome/Cache/idf/frameworks/5.5.6/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build/bootloader/bootloader.bin"
+
+Bootloader binary size 0x5110 bytes. 0x2ef0 bytes (37%) free.
+
+[70/88] No install step for 'bootloader'
+[71/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/gpio.cpp.obj
+[72/88] Completed 'bootloader'
+[73/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/wifi/wifi_component.cpp.obj
+[74/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/component_iterator.cpp.obj
+[75/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/helpers.cpp.obj
+[76/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/log.cpp.obj
+[77/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/time.cpp.obj
+[78/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/wake/wake_freertos.cpp.obj
+[79/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/scheduler.cpp.obj
+[80/88] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/main.cpp.obj
+[81/88] Linking C static library esp-idf\src\libsrc.a
+[82/88] Linking CXX executable stufa-micronova.elf
+[82/88] <WINDIR>\system32\cmd.exe /C "cd /D <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build && <USERPROFILE>\AppData\Local\esphome\Cache\idf\tools\cmake\3.30.2\bin\cmake.exe -D IDF_SIZE_TOOL=<USERPROFILE>/AppData/Local/esphome/Cache/idf/penvs/5.5.6/Scripts/python.EXE;-m;esp_idf_size -D MAP_FILE=<USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build/stufa-micronova.map -D OUTPUT_JSON= -P <USERPROFILE>/AppData/Local/esphome/Cache/idf/frameworks/5.5.6/tools/cmake/run_size_tool.cmake"
+
++------------------------------------------------------------------------------+
+
+| Memory            |              |          |                |               |
+
+| Type/Section      | Used [bytes] | Used [%] | Remain [bytes] | Total [bytes] |
+
+|-------------------+--------------+----------+----------------+---------------|
+
+| Flash Code        |       637934 |          |                |               |
+
+|    .text          |       637934 |          |                |               |
+
+| Flash Data        |       115904 |          |                |               |
+
+|    .rodata        |       115408 |          |                |               |
+
+|    .appdesc       |          256 |          |                |               |
+
+|    .init_array    |          240 |          |                |               |
+
+| DRAM              |       103696 |    32.27 |         217600 |        321296 |
+
+|    .text          |        61708 |    19.21 |                |               |
+
+|    .bss           |        30136 |     9.38 |                |               |
+
+|    .data          |        11756 |     3.66 |                |               |
+
+|    .noinit        |           96 |     0.03 |                |               |
+
+| RTC SLOW          |           56 |     0.68 |           8136 |          8192 |
+
+|    .force_slow    |           32 |     0.39 |                |               |
+
+|    .rtc_reserved  |           24 |     0.29 |                |               |
+
++------------------------------------------------------------------------------+
+
+Total image size: 827094 bytes (.bin may be padded larger)
+
+reference manual due to reserved memory and application configuration. The total
+
+flash size available for the application is not included by default, as it 
+
+cannot be reliably determined due to the presence of other data like the 
+
+bootloader, partition table, and application partition size.
+
+
+[83/88] Generating binary image from built executable
+
+esptool.py v4.14.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+Generated <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build/stufa-micronova.bin
+
+
+[85/88] <WINDIR>\system32\cmd.exe /C "cd /D <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\esp-idf\esptool_py && <USERPROFILE>\AppData\Local\esphome\Cache\idf\penvs\5.5.6\Scripts\python.EXE <USERPROFILE>/AppData/Local/esphome/Cache/idf/frameworks/5.5.6/components/partition_table/check_sizes.py --offset 0x8000 partition --type app <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build/partition_table/partition-table.bin <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build/stufa-micronova.bin"
+
+stufa-micronova.bin binary size 0xca040 bytes. Smallest app partition is 0x3c0000 bytes. 0x2f5fc0 bytes (79%) free.
+RAM:   [===       ]  32.3% (used 103696 bytes from 321296 bytes)
+Flash: [==        ]  21.0% (used 827094 bytes from 3932160 bytes)
+INFO Creating factory.bin...
+INFO Created: <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\firmware.factory.bin
+INFO Created: <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\firmware.ota.bin
+INFO Created: <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\firmware.elf
+INFO Build Info: config_hash=0x7b5eed73 build_time_str=2026-12-04 22:08:41 +0100
+INFO Successfully compiled program.

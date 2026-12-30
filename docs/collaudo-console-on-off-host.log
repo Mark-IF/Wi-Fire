@@ -1,0 +1,4 @@
+PASS 9 host scenarios: valid replies, bad checksum, timeout, wrong echo, extra byte, busy bus, late gate, extended allowlist and OTA lock, unknown state.
+PASS RX tre fili (riposo alto): continuous RX pull-up without trigger, fixed read request, echo/reply, busy bus, disarm and OTA lock.
+PASS sequenza: quattro scritture esatte, conferma OFF e rilettura dopo ogni passaggio, guardia anti-concorrenza e limiti.
+PASS traccia console: solo letture 00:21 e 00:58, stati e valore grezzo, arresto a 120 s, checksum errato, OTA.

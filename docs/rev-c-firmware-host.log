@@ -1,0 +1,3 @@
+PASS 9 host scenarios: valid replies, bad checksum, timeout, wrong echo, extra byte, busy bus, late gate, extended allowlist and OTA lock, unknown state.
+PASS Rev B: pull-up, re-arm edge, fixed read request, echo/reply, busy bus, disarm and OTA lock.
+PASS Rev C: continuous RX pull-up without trigger, fixed read request, echo/reply, busy bus, disarm and OTA lock.

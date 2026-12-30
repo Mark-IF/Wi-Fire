@@ -1,0 +1,28 @@
+INFO ESPHome 2026.11.0
+INFO Loaded validated config cache for banco-rx-tre-fili-ota.yaml, skipping validation.
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\banco-ota\.esphome\build\stufa-micronova\build\stufa-micronova.bin (804800 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 539637 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.01 seconds
+INFO Upload took 13.29 seconds, waiting for result...
+INFO Update took 13.54 seconds (prepare 0.01, upload 13.29, commit 0.24)
+INFO OTA successful
+INFO Successfully uploaded program.
+INFO ESPHome 2026.11.0
+INFO Loaded validated config cache for banco-rx-tre-fili-ota.yaml, skipping validation.
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\banco-ota\.esphome\build\stufa-micronova\build\stufa-micronova.bin (804800 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 539637 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.05 seconds
+INFO Upload took 8.16 seconds, waiting for result...
+INFO Update took 8.46 seconds (prepare 0.05, upload 8.16, commit 0.25)
+INFO OTA successful
+INFO Successfully uploaded program.

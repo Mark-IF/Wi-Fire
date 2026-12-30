@@ -1,0 +1,85 @@
+Wi-Fire 1.1.1: {'Temperatura fumi': 86.0, 'Potenza impostata': 4.0, 'Setpoint': 23.0, 'Stato': 'Pulizia finale', 'Collegamento seriale': 'Comunicante'}
+OTA profilo di sola lettura
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\firmware.ota.bin (819696 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 549375 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.21 seconds
+INFO Upload took 7.63 seconds, waiting for result...
+INFO Update took 8.08 seconds (prepare 0.21, upload 7.63, commit 0.24)
+INFO OTA successful
+Ripristino Wi-Fire 1.1.1
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Micronova\Installazione\wi-fire-1.1.1\firmware.ota.bin (823408 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 551492 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.13 seconds
+INFO Upload took 7.90 seconds, waiting for result...
+INFO Update took 8.28 seconds (prepare 0.13, upload 7.90, commit 0.25)
+INFO OTA successful
+Wi-Fire 1.1.1: {'Temperatura fumi': nan, 'Potenza impostata': nan, 'Setpoint': nan, 'Stato': 'Pulizia finale', 'Collegamento seriale': 'Comunicante'}
+Traceback (most recent call last):
+  File "<USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione/leggi-eeprom-vertigo.py", line 180, in <module>
+    asyncio.run(main())
+  File "<PROGRAMFILES>\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "<PROGRAMFILES>\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROGRAMFILES>\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione/leggi-eeprom-vertigo.py", line 160, in main
+    await capture(Path(sys.argv[1]))
+  File "<USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione/leggi-eeprom-vertigo.py", line 136, in capture
+    raise RuntimeError(f"Pagina {page:X}: attese 16 celle, ricevute {len(values)}")
+RuntimeError: Pagina 0: attese 16 celle, ricevute 15
+Wi-Fire 1.1.1: {'Temperatura fumi': 77.0, 'Potenza impostata': 4.0, 'Setpoint': 23.0, 'Stato': 'Pulizia finale', 'Collegamento seriale': 'Comunicante'}
+OTA profilo di sola lettura
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\firmware.ota.bin (819712 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 549403 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.20 seconds
+INFO Upload took 8.95 seconds, waiting for result...
+INFO Update took 9.40 seconds (prepare 0.20, upload 8.95, commit 0.24)
+INFO OTA successful
+Pagina 0: 16 risposte, 0 non valide
+Pagina 1: 16 risposte, 0 non valide
+Pagina 2: 16 risposte, 0 non valide
+Pagina 3: 16 risposte, 0 non valide
+Pagina 4: 16 risposte, 0 non valide
+Pagina 5: 16 risposte, 0 non valide
+Pagina 6: 16 risposte, 0 non valide
+Pagina 7: 16 risposte, 0 non valide
+Pagina 8: 16 risposte, 0 non valide
+Pagina 9: 16 risposte, 0 non valide
+Pagina A: 16 risposte, 0 non valide
+Pagina B: 16 risposte, 0 non valide
+Pagina C: 16 risposte, 0 non valide
+Pagina D: 16 risposte, 0 non valide
+Pagina E: 16 risposte, 0 non valide
+Pagina F: 16 risposte, 0 non valide
+Ripristino Wi-Fire 1.1.1
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Micronova\Installazione\wi-fire-1.1.1\firmware.ota.bin (823408 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 551492 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.30 seconds
+INFO Upload took 7.71 seconds, waiting for result...
+INFO Update took 8.26 seconds (prepare 0.30, upload 7.71, commit 0.25)
+INFO OTA successful
+Wi-Fire 1.1.1: {'Temperatura fumi': 63.0, 'Potenza impostata': 4.0, 'Setpoint': 23.0, 'Stato': 'Pulizia finale', 'Collegamento seriale': 'Comunicante'}

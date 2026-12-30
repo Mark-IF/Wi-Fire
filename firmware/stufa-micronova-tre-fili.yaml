@@ -1,0 +1,37 @@
+# Millefori a tre fili, profilo verificato sulla PN100_A01 in prova.
+substitutions:
+  use_esphome_settings_addresses: "true"
+
+packages:
+  micronova_base: !include stufa-micronova.yaml
+
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          micronova_diag::reader.use_passive_rx(/* trigger_tx_window= */ false, /* idle_high= */ true);
+          if (${use_esphome_settings_addresses}) {
+            micronova_diag::reader.use_esphome_settings_addresses(/* setpoint_step= */ 0.5f);
+          }
+
+sensor:
+  - id: !extend target_temperature
+    accuracy_decimals: 1
+
+uart:
+  rx_pin:
+    inverted: false
+    mode:
+      input: true
+      pullup: false
+
+wifi:
+  ssid: !remove
+  password: !remove
+
+logger:
+  baud_rate: 115200
+  hardware_uart: USB_SERIAL_JTAG
+
+improv_serial:

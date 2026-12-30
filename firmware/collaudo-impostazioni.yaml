@@ -1,0 +1,31 @@
+# Suite temporanea per prove in presenza. Stufa in OFF prima di ogni scrittura.
+packages:
+  profilo_tre_fili: !include stufa-micronova-tre-fili.yaml
+
+api:
+  actions:
+    - action: collauda_potenza
+      variables:
+        potenza: int
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_setting_test(
+                  micronova_diag::Reader::UserSetting::POWER, potenza, *id(setting_test_result))) {
+              ESP_LOGW("n100", "Prova potenza non disponibile");
+            }
+    - action: collauda_setpoint
+      variables:
+        gradi: int
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_setting_test(
+                  micronova_diag::Reader::UserSetting::SETPOINT, gradi, *id(setting_test_result))) {
+              ESP_LOGW("n100", "Prova setpoint non disponibile");
+            }
+
+text_sensor:
+  - platform: template
+    id: setting_test_result
+    name: Esito prova impostazioni
+    entity_category: diagnostic
+    update_interval: never

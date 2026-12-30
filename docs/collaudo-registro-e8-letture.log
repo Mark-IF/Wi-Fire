@@ -1,0 +1,17 @@
+Pill connesso | ESPHome 2026.11.0 | Build 2026-12-03 00:46:49 +0100 | Diagnostica disarmata
+Verifica registro E8 in corso
+2927 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+5351 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+7780 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+10207 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+12636 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+15058 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+17486 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+19916 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+22344 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+24776 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+27200 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+29626 ms | Stato 0 | RAM E8 = 0x08 | RAM 02 = 11 | RAM 5A = 41
+Verifica registro E8 conclusa
+Dopo il confronto: Diagnostica disarmata
+Campioni completi: 12

@@ -1,0 +1,4 @@
+PASS 9 host scenarios: valid replies, bad checksum, timeout, wrong echo, extra byte, busy bus, late gate, extended allowlist and OTA lock, unknown state.
+PASS 9 scenari, setpoint grezzo 49 decodificato a 24,5 gradi: valid replies, bad checksum, timeout, wrong echo, extra byte, busy bus, late gate, extended allowlist and OTA lock, unknown state.
+PASS RX tre fili (riposo alto): continuous RX pull-up without trigger, fixed read request, echo/reply, busy bus, disarm and OTA lock.
+PASS 8 scenari: scrittura unica, eco assente, rilettura diversa, OFF e potenza iniziale obbligatori, stato scaduto, disarmo, blocco OTA.

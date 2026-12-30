@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="490" viewBox="0 0 1020 490" role="img" aria-labelledby="title desc">
+  <title id="title">Cavetto di banco della Rev C</title>
+  <desc id="desc">Collega i 5 V a DATA attraverso 5,1 kiloohm e unisci i riferimenti solo a banco. Un ponticello rimovibile collega TX a DATA. La DB9 resta scollegata.</desc>
+  <rect width="1020" height="490" fill="#edf1f3"/>
+  <rect x="22" y="19" width="976" height="79" rx="12" fill="#183440"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="47" y="54" fill="#ffffff" font-weight="700" font-size="26">Rev C · cavetto temporaneo di banco</text>
+    <text x="47" y="81" fill="#c7e6e9" font-size="17">Alimenta da USB. Lascia stufa e DB9 completamente scollegate.</text>
+    <rect x="42" y="124" width="240" height="198" rx="10" fill="#ffffff" stroke="#a7c0c7"/>
+    <rect x="746" y="124" width="232" height="198" rx="10" fill="#ffffff" stroke="#a7c0c7"/>
+    <g fill="#183440" font-size="17" font-weight="700">
+      <text x="60" y="153">J1 · lato Pill</text>
+      <text x="765" y="153">J2 · lato DB9</text>
+      <text x="60" y="195">J1.1 / A13 · 5 V</text>
+      <text x="60" y="258">J1.2 / A11 · GND_P</text>
+      <text x="766" y="195">J2.1 / M14 · DATA</text>
+      <text x="766" y="258">J2.2 / O14 · GND_S</text>
+      <text x="766" y="306">J2.3 / Q14 · TX_OUT</text>
+    </g>
+    <path d="M282 190 H348 M485 190 H746" fill="none" stroke="#9e3329" stroke-width="4"/>
+    <rect x="348" y="171" width="137" height="38" rx="8" fill="#ffeed0" stroke="#9e3329"/>
+    <text x="416.5" y="196" text-anchor="middle" fill="#7f3328" font-size="17" font-weight="700">R_SIM · 5,1 kΩ</text>
+    <path d="M282 253 H746" fill="none" stroke="#38464d" stroke-width="4"/>
+    <path d="M978 301 H992 V190 H978" fill="none" stroke="#0a757e" stroke-width="4"/>
+    <path d="M319 301 H351" fill="none" stroke="#0a757e" stroke-width="4"/>
+    <text x="366" y="307" fill="#0a757e" font-size="17" font-weight="700">JP1 · montalo per la prova UART</text>
+    <rect x="42" y="344" width="936" height="104" rx="10" fill="#dce9e9"/>
+    <g fill="#183440" font-size="17">
+      <text x="63" y="374" font-weight="700">Per passare alla stufa</text>
+      <text x="63" y="401">Stacca USB e rimuovi JP1 e tutto il cavetto del simulatore, anche da J1.</text>
+      <text x="63" y="426">Verifica assenza di continuità fra i due GND prima di usare il cavo DB9.</text>
+    </g>
+  </g>
+</svg>

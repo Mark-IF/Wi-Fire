@@ -1,0 +1,45 @@
+# Prova sorvegliata sulla Horus Vertigo 12.0. ON e OFF si richiedono separatamente.
+packages:
+  diagnostica_console: !include collaudo-console-on-off.yaml
+
+wifi:
+  on_disconnect:
+    - lambda: micronova_diag::reader.stop_native_test();
+
+api:
+  on_client_disconnected:
+    - lambda: micronova_diag::reader.stop_native_test();
+  actions:
+    - action: leggi_registri_operativi
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_console_trace(
+                  *id(live_register_result), micronova_diag::Reader::TraceMode::LIVE_DIAGNOSTICS)) {
+              ESP_LOGW("n100_cycle", "Lettura registri non disponibile");
+            }
+    - action: collauda_on_nativo
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_native_test(
+                  micronova_diag::Reader::NativeCommand::ON, *id(native_cycle_result))) {
+              ESP_LOGW("n100_cycle", "Prova ON non disponibile");
+            }
+    - action: collauda_off_nativo
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_native_test(
+                  micronova_diag::Reader::NativeCommand::OFF, *id(native_cycle_result))) {
+              ESP_LOGW("n100_cycle", "Prova OFF non disponibile");
+            }
+
+text_sensor:
+  - platform: template
+    id: live_register_result
+    name: Registri operativi grezzi
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: native_cycle_result
+    name: Esito ciclo nativo
+    entity_category: diagnostic
+    update_interval: never

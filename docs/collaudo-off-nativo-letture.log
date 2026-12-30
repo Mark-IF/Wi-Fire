@@ -1,0 +1,9 @@
+Pill connesso | ESPHome 2026.11.0 | Build 2026-12-03 00:53:09 +0100 | Diagnostica disarmata
+Richiesta dell'unica prova inviata al Pill.
+Verifica E8 e stato iniziale in corso
+OFF inviato una volta | eco valida | byte aggiuntivi 12 AA
+Verifica 1 | Stato 0 | RAM E8 = 0x08
+Verifica 2 | Stato 0 | RAM E8 = 0x08
+Verifica 3 | Stato 0 | RAM E8 = 0x08
+Verifica OFF terminata: stato 0 in tutte le riletture
+Dopo la prova: Diagnostica disarmata

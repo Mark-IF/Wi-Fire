@@ -1,0 +1,19 @@
+Riferimento,Quantità,Valore,Specifica
+J1,1,Pill / alimentazione,"2 poli a vite, passo 5,08 mm"
+J4,1,Pill / segnali,"3 poli a vite, passo 5,08 mm"
+J2,1,N100 / simulatore,"3 poli a vite, passo 5,08 mm"
+J3,1,Breakout DB9,Pin 3 e 5 e guscio liberi
+U1,1,PC817C TX,"DIP-4, riferimento verso la riga 14"
+U2,1,PC817C RX,"DIP-4, riferimento verso la riga 1"
+R1,1,330 Ω,"¼ W, in piano"
+R2,1,10 kΩ,"¼ W, in piano"
+R3,1,100 kΩ,"¼ W, in piano. equivalente collaudato: 3 × 300 kΩ in parallelo"
+R4,1,"25,5 kΩ","¼ W, in piano. equivalente collaudato: 2 × 51 kΩ in parallelo"
+R5,1,330 Ω,"¼ W, in piano"
+PCB1,1,Millefori 60 × 40 mm,"Passo 2,54 mm"
+M1,1,Shelly The Pill,Con 5-Terminal Add-on e cavo USB-C
+Z1–Z2,2,Zoccoli DIP-4,"Facoltativi, passo 7,62 mm fra le file"
+JP1,1,Ponticello di filo isolato,Fra le viti J2.1 e J2.3; inizialmente assente
+CB1,1,Doppino isolato,"Fra J2 e breakout J3, pin 8 e 7"
+R_SIM,1,"5,1 kΩ","¼ W, nel cavetto temporaneo di banco"
+W01–W15,15,Filo isolato,Fili corti lato saldature

@@ -1,0 +1,19 @@
+# Firmware temporaneo. Prova manuale in presenza su stufa spenta.
+packages:
+  profilo_tre_fili: !include stufa-micronova-tre-fili.yaml
+
+api:
+  actions:
+    - action: collaudo_potenza_da_3_a_2
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_power_test(*id(power_test_result))) {
+              ESP_LOGW("n100", "Prova potenza non disponibile");
+            }
+
+text_sensor:
+  - platform: template
+    id: power_test_result
+    name: Esito prova potenza
+    entity_category: diagnostic
+    update_interval: never

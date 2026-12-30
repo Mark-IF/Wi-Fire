@@ -1,0 +1,6 @@
+PASS ciclo nativo: ON 80 E8 55 BD, OFF 80 E8 AA 12, sequenze di avvio e pulizia, blocco per stato/allarme e comando pendente, nessun invio ripetuto, timeout e perdita connessione.
+PASS OFF nativo: frame unico 80 E8 AA 12, eco distinta dalla risposta, verifiche E8 e stato 0, blocco con stato attivo, baseline inattesa, stato scaduto, errore seriale e OTA.
+PASS verifica E8: sole letture RAM 21, E8, 02 e 5A; campione completo; timeout di 30 s; disarmo su checksum errato e OTA.
+PASS confronto fumi: sole letture RAM 21, 3E e 5A, ordine, campioni completi, cambio di stato, checksum, disarmo a 10 min e OTA.
+PASS traccia console: solo letture 00:21 e 00:58, stati e valore grezzo, arresto a 120 s, checksum errato, OTA.
+PASS 1.1: potenza e mezzi gradi in Lavoro, preflight seriale ripetuto e blocco al cambio di stato, esito con rilettura, nessuna riscrittura a valore uguale e rifiuto di un passo non valido.

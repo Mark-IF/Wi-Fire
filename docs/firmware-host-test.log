@@ -1,0 +1,1 @@
+PASS 9 host scenarios: valid replies, bad checksum, timeout, wrong echo, extra byte, busy bus, late gate, extended allowlist and OTA lock, unknown state.

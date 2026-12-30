@@ -1,0 +1,14 @@
+Firmware 2026-12-02 23:05:01 +0100 | Prima del ciclo: Diagnostica disarmata
+Stato: Risposta valida [00:21] = 0
+Temperatura ambiente: Risposta valida [00:01] = 34
+Temperatura fumi: Risposta valida [00:3E] = 20
+Potenza impostata: Risposta valida [20:7F] = 3
+Setpoint: Risposta valida [20:7D] = 48
+Stato decodificato: Spenta
+Temperatura ambiente decodificato: 17
+Temperatura fumi decodificato: 20
+Potenza impostata decodificato: 3
+Setpoint decodificato: 24
+Allarmi da stato: Nessuna indicazione nello stato
+Dopo il ciclo: Diagnostica disarmata
+Risposte valide: 5/5

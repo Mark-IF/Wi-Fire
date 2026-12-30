@@ -1,0 +1,26 @@
+Wi-Fire 1.1.1: {'Temperatura fumi': 38.0, 'Potenza impostata': 2.0, 'Setpoint': 23.0, 'Stato': 'Spenta', 'Collegamento seriale': 'Comunicante'}
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\firmware.ota.bin (827456 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 554192 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.28 seconds
+INFO Upload took 7.67 seconds, waiting for result...
+INFO Update took 8.19 seconds (prepare 0.28, upload 7.67, commit 0.24)
+INFO OTA successful
+Wi-Fire 1.2.0 connesso | 2026-12-04 22:08:41 +0100 | comandi e sensori registrati
+Registri tarature M8: 49 posizioni | [18, 4, 25, 8, 8, 6, 14, 255, 9, 20, 30, 90, 21, 220, 40, 85, 95, 135, 215, 26, 33, 40, 120, 255, 60, 95, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, 2, 55, 255, 105, 4, 5, 3, 1, 0, 10, 175]
+Registri crono M2: 51 posizioni | [0, 144, 144, 144, 144, 1, 29, 50, 111, 129, 1, 0, 1, -1, 0, 144, 144, 0, 0, 0, 0, 0, 0, 0, 144, 144, 0, 0, 0, 0, 0, 0, 0, 144, 144, 0, 0, 0, 0, 0, 0, 0, 144, 144, 0, 0, 0, 0, 0, 0, 0]
+Registri orologio e contatori: 20 posizioni | [159, 29, -1, -1, 2, 8, -1, -1, -1, -1, -1, -1, -1, -1, 5, 34, 19, 4, 18, 38]
+Allarme grezzo 0x33: 0.0
+Collegamento seriale: Comunicante
+Estrattore grezzo 0x37: 0.0
+Fumi riferimento secondario: 37.0
+Giri estrattore fumi: 0.0
+Registro grezzo 0xA5: 32.0
+Stato: Spenta
+Tempo coclea: 0.0
+Aria P1/P5:  [190, 225]
+Crono giornaliero:  [29, 50, 111, 129]

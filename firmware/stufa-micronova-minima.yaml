@@ -1,0 +1,16 @@
+# Rev C. RX passiva e TX a collettore aperto. Soltanto letture attivate a mano.
+packages:
+  micronova_base: !include stufa-micronova.yaml
+
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - lambda: micronova_diag::reader.use_passive_rx(false);
+
+uart:
+  rx_pin:
+    inverted: true
+    mode:
+      input: true
+      pullup: false

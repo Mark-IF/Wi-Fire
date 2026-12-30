@@ -1,0 +1,34 @@
+# Profilo temporaneo di lettura per la millefori Wi-Fire a tre fili.
+packages:
+  vertigo: !include stufa-micronova-tre-fili.yaml
+
+esphome:
+  project:
+    name: wi-fire.mappa-eeprom
+    version: "1.0.0"
+
+wifi:
+  on_disconnect:
+    - lambda: micronova_diag::reader.stop();
+
+api:
+  actions:
+    - action: leggi_pagina_eeprom
+      variables:
+        pagina: int
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_eeprom_page(pagina, *id(eeprom_trace))) {
+              ESP_LOGW("n100_console", "Richiesta EEPROM non disponibile o pagina fuori intervallo");
+            }
+
+button:
+  - id: !remove diagnostic_basic
+  - id: !remove diagnostic_extended
+
+text_sensor:
+  - platform: template
+    id: eeprom_trace
+    name: Traccia EEPROM
+    entity_category: diagnostic
+    update_interval: never

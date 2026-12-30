@@ -1,0 +1,7 @@
+# Collaudo a 1200 baud sul simulatore. DB9 scollegata, JP1 aperto.
+packages:
+  banco: !include banco-rx-passiva.yaml
+
+uart:
+  rx_pin:
+    inverted: false

@@ -1,0 +1,33 @@
+Dashboard aggiornata. Backup: dashboard-prima-di-wi-fire-1796418783774722600.json
+Home Assistant 2026.11.1 | viste: ['stufa', 'combustione', 'programmi', 'tarature']
+sensor.stufa_micronova_allarme_grezzo_0x33 = 0.0
+sensor.stufa_micronova_estrattore_grezzo_0x37 = 0.0
+sensor.stufa_micronova_fumi_riferimento_secondario = 37.0
+sensor.stufa_micronova_giri_estrattore_fumi = 0.0
+[istantanea locale omessa]
+[istantanea locale omessa]
+[istantanea locale omessa]
+sensor.stufa_micronova_registro_grezzo_0xa5 = 32.0
+sensor.stufa_micronova_temperatura_fumi = 37.0
+sensor.stufa_micronova_tempo_coclea = 0.0
+HA ha renderizzato 8 schede di lettura
+Giornaliero: **Crono generale** � Attivo  
+**Giornaliero** � Attivo
+
+| Fascia | Avvio | Arresto |
+| --- | :---: | :---: |
+| 1 | 04:50 | 08:20 |
+| 2 | 18:30 | 21:30 |
+Ventole: | Parametro | Valore |
+| --- | ---: |
+| Estrattore pulizia finale | 2800 giri/min |
+| Estrattore accensione | 1100 giri/min |
+| Estrattore avvio | 1200 giri/min |
+| Estrattore P1 | 1600 giri/min |
+| Estrattore P5 | 2400 giri/min |
+| Estrattore pulizia iniziale | 2800 giri/min |
+| Estrattore preriscaldo | 850 giri/min |
+| Estrattore attesa | 1200 giri/min |
+| Estrattore precarica | 1300 giri/min |
+| Ventola ambiente P1 | 190 V |
+| Ventola ambiente P5 | 225 V |

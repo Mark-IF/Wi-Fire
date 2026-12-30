@@ -1,0 +1,17 @@
+INFO ESPHome 2026.11.0
+INFO Loaded validated config cache for stufa-micronova-tre-fili.yaml, skipping validation.
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\stufa-micronova.bin (808464 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 542275 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.05 seconds
+INFO Upload took 7.60 seconds, waiting for result...
+INFO Update took 7.88 seconds (prepare 0.05, upload 7.60, commit 0.24)
+INFO OTA successful
+INFO Successfully uploaded program.
+Pill connesso | ESPHome 2026.11.0 | Build 2026-12-02 22:40:42 +0100 | Diagnostica disarmata
+Conferma di avvio ricevuta dal firmware.
+API cifrata raggiungibile dopo il periodo di conferma.

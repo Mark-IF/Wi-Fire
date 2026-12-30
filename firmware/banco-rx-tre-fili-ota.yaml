@@ -1,0 +1,25 @@
+# Variante del simulatore per un Pill già configurato via Improv. DB9 scollegata.
+packages:
+  banco: !include banco-rx-tre-fili.yaml
+
+esphome:
+  name: stufa-micronova
+  friendly_name: Stufa Micronova
+
+wifi:
+  ssid: !remove
+  password: !remove
+  reboot_timeout: 0s
+
+api:
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    encryption:
+
+improv_serial:
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  baud_rate: 115200

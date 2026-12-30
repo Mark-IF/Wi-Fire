@@ -1,0 +1,24 @@
+# Profilo temporaneo per la singola regolazione autorizzata sulla Vertigo 12.0.
+packages:
+  vertigo: !include collaudo-mappa-eeprom.yaml
+
+esphome:
+  project:
+    name: wi-fire.aria-p1-vertigo
+    version: "1.0.0"
+
+api:
+  actions:
+    - action: imposta_aria_p1_a_190v
+      then:
+        - lambda: |-
+            if (!micronova_diag::reader.start_room_fan_p1_adjustment(*id(fan_result))) {
+              ESP_LOGW("n100", "Regolazione Aria P1 non disponibile");
+            }
+
+text_sensor:
+  - platform: template
+    id: fan_result
+    name: Esito regolazione Aria P1
+    entity_category: diagnostic
+    update_interval: never

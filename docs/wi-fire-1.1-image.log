@@ -1,0 +1,10 @@
+
+ESP32-C3 Image Header
+Image version: 1
+ESP32-C3 Extended Image Header
+Chip ID: 5 (ESP32-C3)
+ESP32-C3 Image Footer
+Checksum: 0x81 (valid)
+Validation hash: 1c115294fbbe28ba0f4cd1580205af542ef28e6b74ecccbeaef731d5a8c94788 (valid)
+Project name: stufa-micronova
+

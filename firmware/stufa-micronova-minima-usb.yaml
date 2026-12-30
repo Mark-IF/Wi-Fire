@@ -1,0 +1,13 @@
+# Rev C con configurazione Wi-Fi iniziale via USB (Improv Serial).
+packages:
+  micronova_minima: !include stufa-micronova-minima.yaml
+
+wifi:
+  ssid: !remove
+  password: !remove
+
+logger:
+  baud_rate: 115200
+  hardware_uart: USB_SERIAL_JTAG
+
+improv_serial:

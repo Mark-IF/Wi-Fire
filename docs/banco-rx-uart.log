@@ -1,0 +1,214 @@
+2026-12-02 — Millefori Rev C con ponti rigidi, simulatore 5,1 kΩ, DB9 scollegata, JP1 M14–Q14.
+Prova ESPHome su COM4. Configurazione GPIO a 1200/300 baud, 8N2, TX/RX invertite.
+A riposo: A5 3,37 V, DATA 4,55 V, A7 0,15 V. Con DATA bassa forzata dal simulatore, A7 3,26 V.
+Cinque eco a 1200 baud hanno restituito FF 80 EE FF. La prova a 300 baud con rilevamento dei GPIO ha restituito 55 AA 00 FF 31 CE.
+Ritardi di esempio TX alto → RX alta alla soglia del GPIO: 1145 µs (9225–10370), 1139 µs (18394–19533), 1152 µs (50055–51207).
+Nessuna misura analogica dei fronti sulla DB9.
+
+Prova statica con JP1 corretto
+[I][bench_gpio:028]: Idle GPIO3=0 GPIO4=0
+[D][uart_debug:114]: <<< 00
+[I][bench_gpio:033]: Held GPIO3=1 GPIO4=1
+[I][bench_gpio:040]: Released GPIO3=0 GPIO4=0
+
+Prova UART e acquisizione digitale
+[I][bench_gpio:028]: TX at 1200 baud
+[I][bench_gpio:043]: Capture start: TX=0 RX=0
+[I][bench_gpio:061]: us=85 TX=1 RX=0
+[I][bench_gpio:061]: us=893 TX=0 RX=0
+[I][bench_gpio:061]: us=1722 TX=1 RX=0
+[I][bench_gpio:061]: us=2551 TX=0 RX=0
+[I][bench_gpio:061]: us=3394 TX=1 RX=0
+[I][bench_gpio:061]: us=4223 TX=0 RX=0
+[I][bench_gpio:061]: us=5053 TX=1 RX=0
+[I][bench_gpio:061]: us=5882 TX=0 RX=0
+[I][bench_gpio:061]: us=6724 TX=1 RX=0
+[I][bench_gpio:061]: us=7554 TX=0 RX=0
+[I][bench_gpio:061]: us=9225 TX=1 RX=0
+[I][bench_gpio:061]: us=10370 TX=1 RX=1
+[I][bench_gpio:061]: us=10884 TX=0 RX=1
+[I][bench_gpio:061]: us=11140 TX=0 RX=0
+[I][bench_gpio:061]: us=11719 TX=1 RX=0
+[I][bench_gpio:061]: us=12523 TX=1 RX=1
+[I][bench_gpio:061]: us=12549 TX=0 RX=0
+[I][bench_gpio:061]: us=12562 TX=0 RX=1
+[I][bench_gpio:061]: us=12642 TX=0 RX=0
+[I][bench_gpio:061]: us=13392 TX=1 RX=0
+[I][bench_gpio:061]: us=14221 TX=0 RX=0
+[I][bench_gpio:061]: us=15050 TX=1 RX=0
+[I][bench_gpio:061]: us=15893 TX=0 RX=0
+[I][bench_gpio:061]: us=18394 TX=1 RX=0
+[I][bench_gpio:061]: us=19533 TX=1 RX=1
+[I][bench_gpio:061]: us=25893 TX=0 RX=1
+[I][bench_gpio:061]: us=26538 TX=0 RX=0
+[I][bench_gpio:061]: us=27552 TX=1 RX=0
+[I][bench_gpio:061]: us=28381 TX=0 RX=0
+[I][bench_gpio:061]: us=36719 TX=1 RX=0
+[I][bench_gpio:061]: us=37549 TX=0 RX=0
+[I][bench_gpio:061]: us=38392 TX=1 RX=0
+[I][bench_gpio:061]: us=39432 TX=1 RX=1
+[I][bench_gpio:061]: us=40893 TX=0 RX=1
+[I][bench_gpio:061]: us=41314 TX=0 RX=0
+[I][bench_gpio:061]: us=42551 TX=1 RX=0
+[I][bench_gpio:061]: us=43696 TX=1 RX=1
+[I][bench_gpio:061]: us=44223 TX=0 RX=1
+[I][bench_gpio:061]: us=44473 TX=0 RX=0
+[I][bench_gpio:061]: us=45882 TX=1 RX=0
+[I][bench_gpio:061]: us=47027 TX=1 RX=1
+[I][bench_gpio:061]: us=47553 TX=0 RX=1
+[I][bench_gpio:061]: us=47817 TX=0 RX=0
+[I][bench_gpio:061]: us=50055 TX=1 RX=0
+[I][bench_gpio:061]: us=51207 TX=1 RX=1
+[I][bench_gpio:061]: us=51720 TX=0 RX=1
+[I][bench_gpio:061]: us=51971 TX=0 RX=0
+[W][component:446]: esphome.coroutine took a long time for an operation (78 ms), max is 50 ms
+[D][uart_debug:114]: <<< FF:80:EE:FF
+[D][main:129]: TX at 300 baud
+[D][uart_debug:114]: <<< 55
+[D][uart_debug:114]: <<< AA
+[D][uart_debug:114]: <<< 00:FF
+[D][uart_debug:114]: <<< 31
+[D][uart_debug:114]: <<< CE
+[I][bench_gpio:043]: Restored 1200 baud
+
+Prova successiva sullo stesso simulatore, con parallelo su R3 richiesto (valore risultante non misurato in ohm).
+Tentativo 1, 1200 baud: 55 AA 00 FF 31 8C
+Tentativo 1, 300 baud: 55 AA 00 FF 31 CE
+Tentativo 2, 1200 baud: 55 A8 00 FF 31 CC
+Tentativo 2, 300 baud: 55 AA 00 FF 31 CE
+Tentativo 3, 1200 baud: 55 A8 00 FF 21 CC
+Tentativo 3, 300 baud: 55 AA 00 FF 31 CE
+Tentativo 4, 1200 baud: 55 AA 00 FF 21 CC
+Tentativo 4, 300 baud: 55 AA 00 FF 31 CE
+Tentativo 5, 1200 baud: 55 A8 00 FF 31 CE
+Tentativo 5, 300 baud: 55 AA 00 FF 31 CE
+Campionamento digitale: ritardo massimo di salita 369 µs, di discesa 934 µs.
+
+Prova successiva sullo stesso simulatore, con parallelo su R4 richiesto (valore risultante non misurato in ohm).
+Cinque tentativi a 1200 baud: FE 00 CC FE ogni volta. Cinque tentativi a 300 baud: 55 AA 00 FF 31 CE ogni volta.
+Campionamento digitale: ritardo massimo di salita 632 µs, di discesa 316 µs.
+
+Prova con R3 circa 100 kΩ nominali e R4 circa 25,5 kΩ nominali, da paralleli richiesti e collaudati sullo stesso simulatore.
+10/10 a 1200 baud, 8N2, di cui cinque dopo un reset del Pill. Eco 55 AA 00 FF 31 CE in tutti i tentativi.
+Campionamento digitale: ritardo massimo di salita 416 µs e di discesa 303 µs fra GPIO3 e GPIO4.
+Non misurati: valori effettivi dei paralleli, livello DC A7 con questi valori e comportamento sulla DB9.
+
+Prima del reset
+Trial 1
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 290
+
+Trial 2
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 296
+
+Trial 3
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 303
+
+Trial 4
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 416 / 303
+
+Trial 5
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 303
+
+Dopo il reset
+Trial 1
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 303
+
+Trial 2
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 409 / 289
+
+Trial 3
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 302
+
+Trial 4
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 303
+
+Trial 5
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 303
+
+Misure statiche successive con i paralleli mantenuti e la DB9 scollegata, riferite ad A11.
+A7 con DATA a riposo: 0,15 V. A7 con M14–O14 temporaneamente ponticellati: 3,34 V.
+Intervalli attesi rispettati. Tensione di DATA sotto il pilotaggio di U1 ancora da misurare.
+
+Misura TX con JP1 M14–Q14, simulatore 5,1 kΩ, paralleli invariati e DB9 scollegata.
+Su M14, rispetto a O14, minimo misurato durante il pilotaggio di U1: 0,37 V. Limite della prova: 0,75 V.
+Cinque impulsi sono stati riconosciuti da RX, con ritorno a riposo dopo ciascuno.
+
+Dopo il fissaggio a stagno dei paralleli, prima verifica con la DB9 scollegata.
+10 richieste di ciascuna velocità, a 1200 e 300 baud: nessuna eco. Cinque richieste dopo reset.
+GPIO3 commuta, GPIO4 resta alto anche a riposo. Da verificare collegamento del simulatore e livelli DC di M14 e A7 dopo la saldatura.
+
+Retest dopo saldatura e ripristino di R_SIM da 5,1 kΩ tra A13 e M14, che si era staccata.
+10/10 eco "55 AA 00 FF 31 CE" a 1200 baud, 8N2, di cui cinque dopo un reset del Pill. DB9 scollegata.
+Campionamento digitale: ritardi massimi fra GPIO3 e GPIO4 di 427 µs in salita e 303 µs in discesa.
+
+Prima del reset
+Trial 1
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 289
+
+Trial 2
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 303
+
+Trial 3
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 290
+
+Trial 4
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 427 / 303
+
+Trial 5
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 289
+
+Dopo il reset
+Trial 1
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 283
+
+Trial 2
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 290
+
+Trial 3
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 303
+
+Trial 4
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 408 / 303
+
+Trial 5
+1200: 55 AA 00 FF 31 CE (PASS)
+300: 55 AA 00 FF 31 CE (PASS)
+Max rising / falling delays (us): 413 / 289

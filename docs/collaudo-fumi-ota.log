@@ -1,0 +1,53 @@
+INFO ESPHome 2026.11.0
+INFO Loaded validated config cache for collaudo-console-on-off.yaml, skipping validation.
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\stufa-micronova.bin (813904 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 545967 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.05 seconds
+INFO Upload took 7.67 seconds, waiting for result...
+INFO Update took 7.96 seconds (prepare 0.05, upload 7.67, commit 0.24)
+INFO OTA successful
+INFO Successfully uploaded program.
+127.0.0.1: Connection error occurred: 127.0.0.1: EOF received
+Traceback (most recent call last):
+  File "<USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\check_readonly.py", line 49, in <module>
+    asyncio.run(main())
+  File "<PROGRAMFILES>\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "<PROGRAMFILES>\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROGRAMFILES>\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\check_readonly.py", line 13, in main
+    await asyncio.wait_for(client.connect(login=True), 8)
+  File "<PROGRAMFILES>\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "<USERPROFILE>\AppData\Local\Micronova\esphome-2026.11\Lib\site-packages\aioesphomeapi\client.py", line 374, in connect
+    await self.finish_connection(login)
+  File "<USERPROFILE>\AppData\Local\Micronova\esphome-2026.11\Lib\site-packages\aioesphomeapi\client.py", line 471, in finish_connection
+    await self._execute_connection_coro(
+  File "<USERPROFILE>\AppData\Local\Micronova\esphome-2026.11\Lib\site-packages\aioesphomeapi\client.py", line 480, in _execute_connection_coro
+    await coro
+  File "aioesphomeapi/connection.py", line 967, in finish_connection
+    self._raise_fatal_connection_exception("finishing", ex)
+  File "aioesphomeapi/connection.py", line 900, in aioesphomeapi.connection.APIConnection._raise_fatal_connection_exception
+    raise fatal_exc
+  File "aioesphomeapi/connection.py", line 959, in aioesphomeapi.connection.APIConnection.finish_connection
+    async with interrupt(
+  File "aioesphomeapi/connection.py", line 962, in aioesphomeapi.connection.APIConnection.finish_connection
+    await self._do_finish_connect(login)
+  File "aioesphomeapi/connection.py", line 944, in _do_finish_connect
+    await self._connect_init_frame_helper()
+  File "aioesphomeapi/connection.py", line 649, in _connect_init_frame_helper
+    await self._frame_helper.ready_future
+aioesphomeapi.core.SocketClosedAPIError: 127.0.0.1: EOF received
+Pill connesso | ESPHome 2026.11.0 | Build 2026-12-03 00:06:17 +0100 | Diagnostica disarmata
+Pill connesso | ESPHome 2026.11.0 | Build 2026-12-03 00:06:17 +0100 | Diagnostica disarmata

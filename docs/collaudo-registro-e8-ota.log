@@ -1,0 +1,15 @@
+INFO ESPHome 2026.11.0
+INFO Loaded validated config cache for collaudo-console-on-off.yaml, skipping validation.
+INFO [rete locale omessa]
+INFO [rete locale omessa]
+INFO Uploading <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\stufa-micronova.bin (814432 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Encrypted connection established
+INFO Compressed to 546207 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.05 seconds
+INFO Upload took 7.63 seconds, waiting for result...
+INFO Update took 7.92 seconds (prepare 0.05, upload 7.63, commit 0.24)
+INFO OTA successful
+INFO Successfully uploaded program.
+Pill connesso | ESPHome 2026.11.0 | Build 2026-12-03 00:46:49 +0100 | Diagnostica disarmata

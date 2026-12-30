@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" role="img" aria-labelledby="title desc">
+  <title id="title">Prima misura a banco della Micronova Rev C</title>
+  <desc id="desc">Con USB scollegata, collega 5 V ad A13, GND ad A11, IO2 ad A9 e IO3 ad A5. Lascia IO1 e Q14 liberi. Collega A13 a M14 attraverso 5,1 kΩ e A11 a O14. Alimenta dal PC via USB-C e misura in volt continui con nero su A11 e rosso su A7. Attesi da 0 a 0,55 V. La DB9 resta scollegata.</desc>
+  <defs>
+    <g id="screw">
+      <circle r="15" fill="#d5ded6" stroke="#2b4a32" stroke-width="2"/>
+      <path d="M-8 6 L8 -6" stroke="#465a52" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1440" height="940" fill="#edf2f2"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="24" y="22" width="1392" height="105" rx="13" fill="#183440"/>
+    <text x="51" y="66" fill="#ffffff" font-size="34" font-weight="700">Rev C · Prima misura a banco</text>
+    <text x="52" y="101" fill="#cfe6e9" font-size="21">Stacca l’USB prima di avvitare i fili. Poi riattaccala per misurare.</text>
+    <rect x="1108" y="52" width="276" height="42" rx="7" fill="#fff0c9"/>
+    <text x="1246" y="80" text-anchor="middle" fill="#634313" font-size="19" font-weight="700">DB9 SCOLLEGATA</text>
+
+    <rect x="36" y="148" width="1368" height="503" rx="14" fill="#ffffff" stroke="#cedbda"/>
+    <text x="61" y="190" fill="#183440" font-size="25" font-weight="700">Collegamenti da montare</text>
+    <g fill="#dbe9eb" stroke="#aac3c9">
+      <rect x="64" y="226" width="113" height="46" rx="7"/>
+      <rect x="234" y="226" width="135" height="46" rx="7"/>
+    </g>
+    <path d="M177 249 H234 M302 272 V315" fill="none" stroke="#48656d" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#183440" font-size="18" font-weight="700" text-anchor="middle">
+      <text x="120" y="255">PC</text>
+      <text x="302" y="255">Shelly The Pill</text>
+    </g>
+    <text x="203" y="239" fill="#48656d" font-size="14" text-anchor="middle">USB-C</text>
+    <rect x="63" y="315" width="271" height="296" rx="9" fill="#e5eeeb" stroke="#b4cbc6"/>
+    <text x="81" y="344" fill="#183440" font-size="21" font-weight="700">5-Terminal Add-on</text>
+    <text x="81" y="596" fill="#405f61" font-size="15">Abbina i fili alle sigle sui morsetti.</text>
+
+    <rect x="735" y="309" width="641" height="322" rx="11" fill="#2e5745" stroke="#1c4231"/>
+    <path d="M999 312 V629" fill="none" stroke="#588371" stroke-width="2" stroke-dasharray="5 7"/>
+    <text x="750" y="338" fill="#dbeae3" font-size="15">A14 in alto a sinistra</text>
+    <text x="1350" y="608" fill="#e5efea" text-anchor="end" font-size="18" font-weight="700">Millefori · vista componenti</text>
+    <rect x="754" y="357" width="53" height="85" rx="5" fill="#7ca657" stroke="#244530"/>
+    <rect x="754" y="449" width="53" height="130" rx="5" fill="#7ca657" stroke="#244530"/>
+    <rect x="1027" y="280" width="296" height="51" rx="5" fill="#7ca657" stroke="#244530"/>
+
+    <path d="M780 423 H1229 V329 H1176 V305" fill="none" stroke="#93b5a7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M276 376 H780 M780 376 H900 V215 H916 M1029 215 H1072 V305" stroke="#bb463e"/>
+      <path d="M276 423 H780 M780 423 H1229 V329 H1176 V305" stroke="#253439"/>
+      <path d="M276 470 H780" stroke="#307ab8"/>
+      <path d="M276 564 H780" stroke="#8a58ad"/>
+      <path d="M276 517 H447" stroke="#7a8588" stroke-dasharray="8 7"/>
+    </g>
+    <rect x="916" y="197" width="113" height="36" rx="8" fill="#fbe3b5" stroke="#8e5a36"/>
+    <text x="973" y="221" text-anchor="middle" fill="#573b28" font-size="19" font-weight="700">5,1 kΩ</text>
+    <text x="1070" y="189" text-anchor="middle" fill="#9c332b" font-size="17" font-weight="700">Cavetto di banco</text>
+    <text x="1034" y="411" text-anchor="middle" fill="#edf6ee" font-size="16" font-weight="650">GND di banco</text>
+
+    <g fill="#183440" font-size="20" font-weight="700">
+      <text x="82" y="383">5 V</text>
+      <text x="82" y="430">GND</text>
+      <text x="82" y="477">IO2</text>
+      <text x="82" y="524">IO1</text>
+      <text x="82" y="571">IO3</text>
+    </g>
+    <g stroke="#e5eeeb" stroke-width="2">
+      <circle cx="276" cy="376" r="7" fill="#bb463e"/>
+      <circle cx="276" cy="423" r="7" fill="#253439"/>
+      <circle cx="276" cy="470" r="7" fill="#307ab8"/>
+      <circle cx="276" cy="517" r="7" fill="#7a8588"/>
+      <circle cx="276" cy="564" r="7" fill="#8a58ad"/>
+    </g>
+    <path d="M441 510 L455 524 M455 510 L441 524" stroke="#7a5551" stroke-width="3" stroke-linecap="round"/>
+    <text x="474" y="524" fill="#674340" font-size="21" font-weight="700">IO1 staccato</text>
+
+    <g>
+      <use href="#screw" x="780" y="376"/>
+      <use href="#screw" x="780" y="423"/>
+      <use href="#screw" x="780" y="470"/>
+      <use href="#screw" x="780" y="517"/>
+      <use href="#screw" x="780" y="564"/>
+      <use href="#screw" x="1072" y="305"/>
+      <use href="#screw" x="1176" y="305"/>
+      <use href="#screw" x="1280" y="305"/>
+    </g>
+    <g fill="#f3faf6" font-size="18" font-weight="700">
+      <text x="817" y="374">A13</text>
+      <text x="817" y="420">A11</text>
+      <text x="817" y="477">A9</text>
+      <text x="817" y="524" fill="#ffd384">A7 · misura qui</text>
+      <text x="817" y="571">A5</text>
+      <text x="723" y="404" text-anchor="end" fill="#183440">J1</text>
+      <text x="723" y="549" text-anchor="end" fill="#183440">J4</text>
+    </g>
+    <g fill="#eff8f2" font-size="18" font-weight="700" text-anchor="middle">
+      <text x="1072" y="355">M14</text>
+      <text x="1176" y="355">O14</text>
+      <text x="1280" y="355" fill="#ffd384">Q14</text>
+    </g>
+    <g fill="#d4e5db" font-size="16" text-anchor="middle">
+      <text x="1072" y="379">DATA</text>
+      <text x="1176" y="379">GND</text>
+      <text x="1280" y="379" fill="#ffd384">Libero</text>
+    </g>
+    <text x="1347" y="305" fill="#183440" font-size="19" font-weight="700">J2</text>
+    <rect x="1045" y="463" width="276" height="48" rx="7" fill="#345343" stroke="#91ac96"/>
+    <text x="1183" y="493" text-anchor="middle" fill="#ffe3a7" font-size="19" font-weight="700">JP1 aperto</text>
+
+    <rect x="36" y="673" width="1368" height="228" rx="14" fill="#ffffff" stroke="#cedbda"/>
+    <text x="61" y="717" fill="#183440" font-size="25" font-weight="700">Misura con l’USB del PC collegata</text>
+    <rect x="63" y="738" width="255" height="128" rx="10" fill="#263a44"/>
+    <rect x="83" y="756" width="215" height="50" rx="5" fill="#dcebd8"/>
+    <text x="190" y="789" text-anchor="middle" fill="#1e3d31" font-size="25" font-weight="700">V DC</text>
+    <circle cx="309" cy="823" r="6" fill="#9aa5a9"/>
+    <circle cx="309" cy="849" r="6" fill="#f47468"/>
+    <path d="M318 823 H406 V769 H452" fill="none" stroke="#253439" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M318 849 H452" fill="none" stroke="#bb463e" stroke-width="5" stroke-linecap="round"/>
+    <text x="469" y="776" fill="#253439" font-size="23" font-weight="700">Puntale nero → vite A11</text>
+    <text x="469" y="856" fill="#9c332b" font-size="23" font-weight="700">Puntale rosso → vite A7</text>
+    <rect x="978" y="753" width="370" height="100" rx="9" fill="#e1efed"/>
+    <text x="1163" y="788" text-anchor="middle" fill="#183440" font-size="19" font-weight="600">Valore atteso a riposo</text>
+    <text x="1163" y="825" text-anchor="middle" fill="#183440" font-size="30" font-weight="750">0–0,55 V</text>
+  </g>
+</svg>

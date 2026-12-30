@@ -1,0 +1,18 @@
+esptool.py v4.14.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+Generated <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build/stufa-micronova.bin
+
+
+[84/85] <WINDIR>\system32\cmd.exe /C "cd /D <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\esp-idf\esptool_py && <USERPROFILE>\AppData\Local\esphome\Cache\idf\penvs\5.5.6\Scripts\python.EXE <USERPROFILE>/AppData/Local/esphome/Cache/idf/frameworks/5.5.6/components/partition_table/check_sizes.py --offset 0x8000 partition --type app <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build/partition_table/partition-table.bin <USERPROFILE>/AppData/Local/Temp/codex-micronova-research/tre-fili-produzione/.esphome/build/stufa-micronova/build/stufa-micronova.bin"
+
+stufa-micronova.bin binary size 0xc8110 bytes. Smallest app partition is 0x3c0000 bytes. 0x2f7ef0 bytes (79%) free.
+RAM:   [===       ]  32.0% (used 102688 bytes from 321296 bytes)
+Flash: [==        ]  20.8% (used 819124 bytes from 3932160 bytes)
+INFO Creating factory.bin...
+INFO Created: <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\firmware.factory.bin
+INFO Created: <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\firmware.ota.bin
+INFO Created: <USERPROFILE>\AppData\Local\Temp\codex-micronova-research\tre-fili-produzione\.esphome\build\stufa-micronova\build\firmware.elf
+INFO Build Info: config_hash=0x281ec804 build_time_str=2026-12-03 19:46:43 +0100
+INFO Successfully compiled program.

@@ -1,0 +1,19 @@
+Regolazioni presenti: {'Potenza impostata': (1.0, 5.0, 1.0), 'Setpoint': (7.0, 40.0, 0.5)}
+Wi-Fire 1.1.0 | Build 2026-12-03 19:46:43 +0100 | comandi presenti
+Collegamento seriale: Comunicante
+Esito ultimo comando: Confermata: potenza 3 | Stato: Lavoro
+Potenza impostata: 3.0
+Setpoint: 23.0
+Stato: Lavoro
+Temperatura ambiente: 21.5
+Temperatura fumi: 149.0
+OTA Pill exit=0
+Regolazioni presenti: {'Potenza impostata': (1.0, 5.0, 1.0), 'Setpoint': (7.0, 40.0, 0.5)}
+Wi-Fire 1.1.1 | Build 2026-12-03 20:00:29 +0100 | comandi presenti
+Collegamento seriale: Comunicante
+Esito ultimo comando: Pronta per un comando manuale
+Potenza impostata: 3.0
+Setpoint: 23.0
+Stato: Lavoro
+Temperatura ambiente: 21.5
+Temperatura fumi: 146.0

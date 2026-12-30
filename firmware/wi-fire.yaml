@@ -1,0 +1,145 @@
+packages:
+  vertigo: !include stufa-micronova-tre-fili.yaml
+
+esphome:
+  project:
+    name: wi-fire.vertigo-12
+    version: "1.2.1"
+  on_boot:
+    priority: -110
+    then:
+      - lambda: |-
+          micronova_diag::reader.enable_monitoring(*id(manual_result));
+          micronova_diag::reader.set_dashboard_telemetry(
+              {id(extractor_rpm), id(auger_on_time), id(extractor_raw), id(alarm_raw), id(fumes_secondary), id(register_a5)},
+              {id(settings_snapshot), id(schedule_snapshot), id(clock_snapshot)});
+
+wifi:
+  on_disconnect:
+    - lambda: micronova_diag::reader.disconnect();
+
+api:
+  actions:
+    - action: analizza_combustione
+      then:
+        - lambda: micronova_diag::reader.start_combustion_analysis(*id(combustion_analysis));
+
+button:
+  - id: !remove diagnostic_basic
+  - id: !remove diagnostic_extended
+  - id: !remove diagnostic_stop
+  - platform: template
+    name: Accendi
+    icon: mdi:fire
+    on_press:
+      - lambda: micronova_diag::reader.request_action(micronova_diag::Reader::ManualAction::ON);
+  - platform: template
+    name: Spegni
+    icon: mdi:power-off
+    on_press:
+      - lambda: micronova_diag::reader.request_action(micronova_diag::Reader::ManualAction::OFF);
+sensor:
+  - id: !extend power_setting
+    on_value:
+      - lambda: id(power_control).publish_state(x);
+  - id: !extend target_temperature
+    on_value:
+      - lambda: id(target_control).publish_state(x);
+  - platform: template
+    id: extractor_rpm
+    name: Giri estrattore fumi
+    icon: mdi:fan
+    unit_of_measurement: rpm
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: auger_on_time
+    name: Tempo coclea
+    icon: mdi:screw-lag
+    unit_of_measurement: s
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: never
+  - platform: template
+    id: extractor_raw
+    name: Estrattore grezzo 0x37
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: alarm_raw
+    name: Allarme grezzo 0x33
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: fumes_secondary
+    name: Fumi riferimento secondario
+    entity_category: diagnostic
+    unit_of_measurement: "°C"
+    device_class: temperature
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: register_a5
+    name: Registro grezzo 0xA5
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: never
+
+number:
+  - platform: template
+    id: power_control
+    name: Potenza impostata
+    icon: mdi:fire-circle
+    min_value: 1
+    max_value: 5
+    step: 1
+    mode: box
+    optimistic: false
+    update_interval: never
+    set_action:
+      - lambda: micronova_diag::reader.request_action(micronova_diag::Reader::ManualAction::POWER, x);
+  - platform: template
+    id: target_control
+    name: Setpoint
+    icon: mdi:thermometer-check
+    device_class: temperature
+    unit_of_measurement: "°C"
+    min_value: 7
+    max_value: 40
+    step: 0.5
+    mode: box
+    optimistic: false
+    update_interval: never
+    set_action:
+      - lambda: micronova_diag::reader.request_action(micronova_diag::Reader::ManualAction::SETPOINT, x);
+
+text_sensor:
+  - platform: template
+    id: combustion_analysis
+    name: Analisi combustione grezza
+    entity_category: diagnostic
+    disabled_by_default: true
+    update_interval: never
+  - platform: template
+    id: manual_result
+    name: Esito ultimo comando
+    icon: mdi:clipboard-check-outline
+    update_interval: never
+  - platform: template
+    id: settings_snapshot
+    name: Registri tarature M8
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: schedule_snapshot
+    name: Registri crono M2
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: clock_snapshot
+    name: Registri orologio e contatori
+    entity_category: diagnostic
+    update_interval: never
