@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import time
+from urllib.parse import urlsplit
 
 import requests
 import yaml
@@ -14,7 +15,7 @@ from websockets.sync.client import connect
 
 
 ROOT = Path(__file__).resolve().parent
-BASE = os.environ.get("HA_URL", "http://homeassistant.local:8123").rstrip("/")
+BASE = os.environ.get("HA_URL", "").rstrip("/")
 ROUTE = "stufa-micronova"
 ALARM_ID = "wi_fire_allarme_vertigo"
 ENDPOINT = f"/api/config/automation/config/{ALARM_ID}"
@@ -93,7 +94,7 @@ def patch_dashboard(config, source):
 
 def install(token):
     with requests.Session() as session, connect(
-        BASE.replace("https://", "wss://").replace("http://", "ws://") + "/api/websocket", proxy=None, open_timeout=8
+        "wss://" + urlsplit(BASE).netloc + "/api/websocket", proxy=None, open_timeout=8
     ) as sock:
         session.trust_env = False
         session.headers["Authorization"] = "Bearer " + token
@@ -136,7 +137,7 @@ def install(token):
         original = saved.json() if saved.status_code == 200 else None
         if original and original.get("alias") != automation["alias"]:
             raise ValueError("ID occupato da un'altra automazione")
-        location = Path(os.environ["LOCALAPPDATA"]) / "Micronova" / "Installazione" / "allarmi"
+        location = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".local" / "share")) / "Micronova" / "Installazione" / "allarmi"
         location.mkdir(exist_ok=True, parents=True)
         backup = location / f"prima-{time.time_ns()}.json"
         backup.write_text(json.dumps({"dashboard": old, "automation": original}, indent=2), encoding="utf-8")
@@ -166,6 +167,9 @@ def install(token):
 
 if __name__ == "__main__":
     try:
+        url = urlsplit(BASE)
+        if url.scheme != "https" or not url.hostname or url.username or url.password or url.path or url.query or url.fragment:
+            raise ValueError("Imposta HA_URL con la sola origine HTTPS del server Home Assistant")
         with access() as token:
             install(token)
     except Exception as exc:

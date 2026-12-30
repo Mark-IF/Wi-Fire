@@ -1,5 +1,7 @@
 # Assemblaggio della millefori
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../hardware/tre-fili/wiring.md).
+
 Usare [cablaggio](../hardware/wiring.md), [tavola](../hardware/perfboard.svg) e [distinta](../hardware/bom.csv) insieme. Tutte le coordinate sono lette da sopra. Dal sotto, tenendo la riga A in alto, la colonna 1 è a destra. Lavorare con stufa, USB, alimentatore e simulatore tutti scollegati.
 
 1. Taglia e sbava una basetta di almeno 88 × 55 mm. Delimita 32 colonne e 19 righe a passo 2,54 mm e marca l’angolo A1 su entrambi i lati. Lascia circa 4 mm esterni alla griglia per fissaggio e morsetti. Asporta rame e metallizzazione dei fori nelle colonne 15 e 16. Con lente e multimetro verifica la fascia su entrambe le facce prima di montare. Tieni almeno 5 mm fra metalli esposti di domini diversi, compresi reofori/saldature e zoccoli. Usa un supporto isolante.

@@ -1,5 +1,7 @@
 # Cablaggio millefori compatta Rev B
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../tre-fili/wiring.md).
+
 Fili isolati sul retro. Coordinate della serigrafia reale, con A1 in alto a sinistra dal lato componenti.
 Sul retro lascia la riga 1 in alto. La colonna A è a destra. Rimuovi il rame delle colonne I e J e tieni i fili fuori dalla fascia.
 

@@ -20,3 +20,10 @@ __pycache__/
 dashboard-prima-*.json
 Thumbs.db
 .DS_Store
+.venv/
+*.ota.bin
+*.factory.bin
+*.pcap*
+auth.json
+*.token
+*.creds

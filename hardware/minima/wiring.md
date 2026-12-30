@@ -1,5 +1,7 @@
 # Rev C · cablaggio della millefori
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../tre-fili/wiring.md).
+
 Dal lato componenti A14 è in alto a sinistra. Sul retro tieni la riga 14 in alto e la colonna A a destra.
 Colonne I e J prive di rame, incluse le pareti metallizzate dei fori. I fili restano nel proprio dominio.
 

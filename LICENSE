@@ -1,0 +1,31 @@
+Wi-Fire — Copyright (C) 2026 Wi-Fire contributors
+
+Software: GPL-3.0-or-later
+---------------------------
+The original software in firmware/ and homeassistant/, including their
+configuration files, and the original scripts elsewhere in this project
+are free software. You can redistribute and/or modify them under the terms
+of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See LICENSES/GPL-3.0-or-later.txt.
+
+Hardware and enclosures: CERN-OHL-S-2.0
+---------------------------------------
+The original electronics designs, wiring tables, CAD sources, design
+drawings, bills of materials and fabrication files in hardware/ and
+enclosure/ are licensed under CERN-OHL-S v2 (strongly reciprocal).
+Source Location: https://github.com/Mark-IF/Wi-Fire
+See LICENSES/CERN-OHL-S-2.0.txt.
+
+Documentation and photographs: CC-BY-SA-4.0
+--------------------------------------------
+The original explanatory text, project documentation and photographs
+are licensed under Creative Commons Attribution-ShareAlike 4.0
+International. Credit: Wi-Fire contributors, https://github.com/Mark-IF/Wi-Fire.
+See LICENSES/CC-BY-SA-4.0.txt.
+
+The project is provided without warranty to the extent allowed by law.
+These licences cover only rights the contributors can grant. Third-party
+materials, tools, dependencies, trademarks and excerpts in diagnostic
+logs remain subject to their own terms. No rights to appliance firmware
+are granted by this project.

@@ -1,5 +1,7 @@
 # Verifiche eseguite
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../hardware/tre-fili/wiring.md).
+
 | Verifica | Risultato |
 |---|---|
 | ESPHome 2026.11.0, ESP-IDF 5.5.6, ESP32-C3 da 8 MB | Configurazione valida e compilazione completata con segreti di banco. App 803.156 byte, 20,4% della partizione. [Log configurazione](esphome-config.log) · [log build](esphome-build.log). |

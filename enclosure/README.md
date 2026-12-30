@@ -1,5 +1,7 @@
 # Contenitore PETG
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../hardware/tre-fili/wiring.md).
+
 Per la millefori da 60 × 40 mm a tre fili, il Pill esterno e il 5-Terminal Add-on vedi il [case Wi-Fire con inserti M3](wi-fire/README.md). Il [guscio separato del DB9](db9/README.md) protegge i morsetti lato stufa. Il precedente [case slim a pressione](slim/README.md) resta disponibile per la sua base.
 
 `controller.scad` contiene base con coperchio a viti, supporti per la millefori, passaggio pensato per un cavo USB-C, fasce per fermare Pill e add-on, e vano separato dalla zona di assemblaggio USB per il breakout DB9. L’apertura DB9 in versione predefinita è di servizio per un cavo. La configurazione da pannello si abilita con `db9_cutout` e, se misurato sul supporto, `db9_panel_bolt_pitch`. Le asole del coperchio ventilano le zone laterali. Usa fissaggi non conduttivi in prossimità della basetta.

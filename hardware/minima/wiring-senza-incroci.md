@@ -1,5 +1,7 @@
 # Rev C · Millefori con ponti rigidi senza incroci
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../tre-fili/wiring.md).
+
 [Tavola fronte e retro](perfboard-senza-incroci.png) · [Schema elettrico Rev C](schematic.pdf)
 
 Usa la basetta 60 × 40 mm intera. Riga 14 in alto in entrambe le viste. A è a sinistra dal lato componenti e a destra sul retro. Prepara la fascia I–J come nella [guida Rev C](../../docs/rev-c-minima.md).

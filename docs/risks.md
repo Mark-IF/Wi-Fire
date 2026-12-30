@@ -1,5 +1,7 @@
 # Rischi e punti aperti
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../hardware/tre-fili/wiring.md).
+
 | Condizione | Effetto previsto e limite |
 |---|---|
 | Porta verso rete o modo comune sconosciuto | Un PC817 e un convertitore isolati non certificano una scheda millefori e un contenitore PETG come barriera di rete. Questo modulo richiede una porta a bassissima tensione classificata. Finché manca la conferma resta un progetto da banco. |

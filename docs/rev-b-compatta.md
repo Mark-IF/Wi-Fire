@@ -1,5 +1,7 @@
 # Rev B · Millefori 4 × 6 cm, DB9 su cavo
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../hardware/tre-fili/wiring.md).
+
 **Esito già ottenuto**. Sul simulatore a 5 V, con il lotto in uso e le resistenze reali da 5,1 kΩ, 51 kΩ, 300 kΩ, A = 4,55 V e B = 0,21 V a LED acceso. B = 4,7 V a LED spento. L’add-on senza carico esterno è stato misurato a 4,8–4,9 V alimentando da USB PC. Il margine statico della DATA rispetto al criterio di banco è 50 mV. La prova non misura i tempi UART né la resistenza equivalente della porta reale. [Prova originale](prova-distinta-iniziale.md).
 
 **Realizzazione**. La Rev B usa i tre PC817C, i resistori e una finestra TX hardware. Elimina il DC/DC THM e l’alimentazione lato stufa. Il LED di U2 assorbe una piccola corrente dalla DATA. Sul lato Pill la resistenza da 300 kΩ è alimentata dall’IO3 a 3,3 V durante il monitoraggio. Il pin 3 DB9 resta libero. Le due masse sono separate nella scheda e nel cavo. Il case è indipendente dal breakout. I cablaggi entrano su due morsetti a vite da PCB.

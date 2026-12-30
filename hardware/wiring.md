@@ -1,5 +1,7 @@
 # Cablaggio punto-punto
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](tre-fili/wiring.md).
+
 Coordinate sempre in vista componenti, anche quando si salda dal lato opposto. I morsetti sono numerati nell'ordine riportato qui, a prescindere dalla loro serigrafia. Consultare [montaggio](../docs/assembly.md) e [tavola](perfboard.svg).
 
 | Filo | Origine | Destinazione | Segnale |

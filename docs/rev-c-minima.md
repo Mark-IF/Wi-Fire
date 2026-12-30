@@ -1,5 +1,7 @@
 # Rev C · Controller minimo e prova sulla stessa millefori
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../hardware/tre-fili/wiring.md).
+
 **Usa questo montaggio per costruire la scheda.** È un progetto di sola lettura da collaudare sulla PN100_A01. La prova UART usa la scheda definitiva, con un cavetto temporaneo al posto della DB9. Per passare alla stufa si cambia cavetto e firmware. Le saldature restano le stesse.
 
 Per rifare la scheda da zero, usa la **disposizione con ponti rigidi senza incroci**. La sua tabella riporta anche i controlli sulla basetta nuda e sui morsetti prima di saldare. I cavi esterni e il collaudo seguono questa guida. Se hai già montato altre disposizioni, usa la loro tabella.

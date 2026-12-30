@@ -1,5 +1,7 @@
 # Collaudo
 
+> **Archivio di sviluppo.** Questa pagina riguarda una revisione precedente. Per replicare il prototipo fotografato segui il [montaggio a tre fili](../hardware/tre-fili/wiring.md).
+
 Queste soglie sono criteri di accettazione della revisione A. Esegui le prove sul tuo esemplare e registra gli esiti. Una soglia mancata interrompe la sequenza. Le misure in Ω, diodo o continuità richiedono **tutte** le sorgenti disconnesse. Verifica prima 0 V sui rail in DC e attendi la scarica. Per inserire o estrarre DB9, connettori, opto o JP1, lascia terminare il raffreddamento della stufa, stacca la spina e scollega USB.
 
 ## 1. A banco, senza alimentazione e senza stufa

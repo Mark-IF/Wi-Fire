@@ -1,3 +1,4 @@
+# ARCHIVIO STORICO: scrittura di taratura specifica di un solo apparecchio.
 # Profilo temporaneo per la singola regolazione autorizzata sulla Vertigo 12.0.
 packages:
   vertigo: !include collaudo-mappa-eeprom.yaml
